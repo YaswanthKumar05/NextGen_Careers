@@ -1,0 +1,360 @@
+{
+    "general_responses": {
+        "greeting": "Hello! I'm your AI Career Assistant. I specialize in helping students from CSE, ECE, Mechanical, Civil, and other branches find their ideal career path. How can I help you today?",
+        "unrelated": "I specialize in career guidance and technical education. While I can answer some general questions, I'm best at helping with careers, education, skills, and technology!",
+        "help": "I can help you with: \n\n🎯 **Career Planning:** Roadmaps & path selection\n🛠️ **Skill Development:** Recommendations & resources\n💼 **Job Prep:** Resumes, interviews, & matching\n💰 **Market Insights:** Salaires & trends",
+        "fallback": "I understand you're asking about {query}. To give you the most accurate answer, could you specify if you're looking for a learning roadmap, salary info, or job opportunities in this field?"
+    },
+    "degree_branch_mapping": {
+        "Engineering": {
+            "Computer Science": {
+                "description": "Study of computation, algorithms, programming, and software development",
+                "career_paths": [
+                    {
+                        "name": "Software Development",
+                        "description": "Design, develop, test, and maintain software applications",
+                        "skills": [
+                            "Programming",
+                            "Data Structures",
+                            "Algorithms",
+                            "System Design"
+                        ],
+                        "salary_range": "₹4-40 LPA",
+                        "growth": "High"
+                    },
+                    {
+                        "name": "Web Development",
+                        "description": "Create and maintain websites and web applications",
+                        "skills": [
+                            "HTML/CSS",
+                            "JavaScript",
+                            "React/Node.js",
+                            "Databases"
+                        ],
+                        "salary_range": "₹3-30 LPA",
+                        "growth": "High"
+                    },
+                    {
+                        "name": "Data Science & AI",
+                        "description": "Analyze data and build intelligent systems",
+                        "skills": [
+                            "Python",
+                            "Statistics",
+                            "Machine Learning",
+                            "Data Analysis"
+                        ],
+                        "salary_range": "₹5-45 LPA",
+                        "growth": "Very High"
+                    },
+                    {
+                        "name": "Cybersecurity",
+                        "description": "Protect systems and networks from digital attacks",
+                        "skills": [
+                            "Networking",
+                            "Cryptography",
+                            "Penetration Testing",
+                            "Security Protocols"
+                        ],
+                        "salary_range": "₹4-35 LPA",
+                        "growth": "High"
+                    }
+                ]
+            },
+            "Electronics & Communication": {
+                "description": "Focus on electronics, communication systems, and signal processing",
+                "career_paths": [
+                    {
+                        "name": "VLSI Design",
+                        "description": "Design and development of Integrated Circuits (ICs)",
+                        "skills": [
+                            "Verilog/VHDL",
+                            "Digital Electronics",
+                            "CMOS Design",
+                            "FPGA"
+                        ],
+                        "salary_range": "₹6-35 LPA",
+                        "growth": "High"
+                    },
+                    {
+                        "name": "Embedded Systems",
+                        "description": "Design systems combining hardware and software",
+                        "skills": [
+                            "C/C++",
+                            "Microcontrollers",
+                            "RTOS",
+                            "IoT Protocols"
+                        ],
+                        "salary_range": "₹4-25 LPA",
+                        "growth": "High"
+                    },
+                    {
+                        "name": "Network Engineering",
+                        "description": "Manage and maintain telecommunication networks",
+                        "skills": [
+                            "CCNA",
+                            "TCP/IP",
+                            "Signal Processing",
+                            "Wireless Comm"
+                        ],
+                        "salary_range": "₹3-20 LPA",
+                        "growth": "Medium"
+                    }
+                ]
+            },
+            "Mechanical Engineering": {
+                "description": "Study of machinery, thermodynamics, and manufacturing",
+                "career_paths": [
+                    {
+                        "name": "CAD/CAM Design",
+                        "description": "Design mechanical systems using computer tools",
+                        "skills": [
+                            "AutoCAD",
+                            "SolidWorks",
+                            "CATIA",
+                            "Manufacturing Processes"
+                        ],
+                        "salary_range": "₹3-18 LPA",
+                        "growth": "Medium"
+                    },
+                    {
+                        "name": "Robotics & Automation",
+                        "description": "Design and build robotic systems and automation",
+                        "skills": [
+                            "ROS",
+                            "Control Systems",
+                            "Python/C++",
+                            "Sensor Fusion"
+                        ],
+                        "salary_range": "₹5-30 LPA",
+                        "growth": "High"
+                    },
+                    {
+                        "name": "Automotive Engineering",
+                        "description": "Design and develop vehicles and their components",
+                        "skills": [
+                            "Thermodynamics",
+                            "IC Engines",
+                            "Vehicle Dynamics",
+                            "ANSYS"
+                        ],
+                        "salary_range": "₹4-22 LPA",
+                        "growth": "Medium"
+                    }
+                ]
+            },
+            "Civil Engineering": {
+                "description": "Design and construction of infrastructure and buildings",
+                "career_paths": [
+                    {
+                        "name": "Structural Engineering",
+                        "description": "Design stable and safe structures",
+                        "skills": [
+                            "STAAD.Pro",
+                            "RCC Design",
+                            "Structural Analysis",
+                            "Steel Design"
+                        ],
+                        "salary_range": "₹3-20 LPA",
+                        "growth": "Medium"
+                    },
+                    {
+                        "name": "Project Management",
+                        "description": "Oversee construction projects and timelines",
+                        "skills": [
+                            "Primavera",
+                            "Cost Estimation",
+                            "Site Management",
+                            "QA/QC"
+                        ],
+                        "salary_range": "₹4-25 LPA",
+                        "growth": "Medium"
+                    }
+                ]
+            },
+            "Electrical Engineering": {
+                "description": "Study of electricity, electronics, and electromagnetism",
+                "career_paths": [
+                    {
+                        "name": "Power Systems",
+                        "description": "Generation, transmission, and distribution of power",
+                        "skills": [
+                            "Power Electronics",
+                            "Control Systems",
+                            "Electrical Machines",
+                            "Smart Grids"
+                        ],
+                        "salary_range": "₹4-22 LPA",
+                        "growth": "Medium"
+                    },
+                    {
+                        "name": "Renewable Energy",
+                        "description": "Work with solar, wind, and sustainable power",
+                        "skills": [
+                            "Solar PV",
+                            "Energy Storage",
+                            "Sustainability",
+                            "Microgrids"
+                        ],
+                        "salary_range": "₹4-20 LPA",
+                        "growth": "High"
+                    }
+                ]
+            },
+            "Information Technology": {
+                "description": "Focus on IT infrastructure, networking, and systems",
+                "career_paths": [
+                    {
+                        "name": "IT Management",
+                        "description": "Manage IT infrastructure and teams",
+                        "skills": [
+                            "Networking",
+                            "System Administration",
+                            "Project Management"
+                        ],
+                        "salary_range": "₹4-35 LPA",
+                        "growth": "Medium"
+                    },
+                    {
+                        "name": "Cloud Computing",
+                        "description": "Manage and deploy cloud-based solutions",
+                        "skills": [
+                            "AWS/Azure",
+                            "Docker",
+                            "Kubernetes",
+                            "DevOps"
+                        ],
+                        "salary_range": "₹5-40 LPA",
+                        "growth": "Very High"
+                    }
+                ]
+            }
+        },
+        "Commerce": {
+            "B.Com (General)": {
+                "description": "General commerce education with accounting and finance",
+                "career_paths": [
+                    {
+                        "name": "Accounting & Finance",
+                        "description": "Handle financial records, audits, and financial planning",
+                        "skills": [
+                            "Accounting",
+                            "Taxation",
+                            "Financial Analysis",
+                            "Excel"
+                        ],
+                        "salary_range": "₹3-20 LPA",
+                        "growth": "Medium"
+                    },
+                    {
+                        "name": "Banking & Insurance",
+                        "description": "Work in banking, insurance, and financial services",
+                        "skills": [
+                            "Financial Products",
+                            "Customer Service",
+                            "Regulations"
+                        ],
+                        "salary_range": "₹3-18 LPA",
+                        "growth": "Medium"
+                    }
+                ]
+            },
+            "BBA": {
+                "description": "Business administration and management education",
+                "career_paths": [
+                    {
+                        "name": "Business Analysis",
+                        "description": "Analyze business processes and recommend improvements",
+                        "skills": [
+                            "Business Process",
+                            "Data Analysis",
+                            "Communication",
+                            "Excel"
+                        ],
+                        "salary_range": "₹4-25 LPA",
+                        "growth": "High"
+                    },
+                    {
+                        "name": "Marketing Management",
+                        "description": "Plan and execute marketing strategies",
+                        "skills": [
+                            "Digital Marketing",
+                            "Market Research",
+                            "SEO/SEM",
+                            "Analytics"
+                        ],
+                        "salary_range": "₹3-22 LPA",
+                        "growth": "High"
+                    }
+                ]
+            }
+        }
+    },
+    "qa_knowledge_base": {
+        "general": [
+            {
+                "question": "who are you",
+                "answer": "I am AI Career Genius, your personal career advisor designed to help students bridge the gap between education and industry!"
+            },
+            {
+                "question": "what can you do",
+                "answer": "I can help you explore career paths, recommend skills to learn, provide roadmaps for various branches (CSE, ECE, Mech, Civil), and assist with interview preparation."
+            }
+        ],
+        "engineering_advice": [
+            {
+                "question": "best branch for future",
+                "answer": "Currently, Computer Science, AI/ML, and Electronics with a focus on IoT/VLSI are in high demand. However, specialization in any core branch with automation/IT skills is very valuable."
+            }
+        ]
+    },
+    "common_questions": {
+        "salary_queries": [
+            "salary",
+            "earn",
+            "pay",
+            "package",
+            "lpa",
+            "income"
+        ],
+        "skill_queries": [
+            "skill",
+            "learn",
+            "study",
+            "course",
+            "tutorial"
+        ],
+        "career_queries": [
+            "career",
+            "job",
+            "profession",
+            "work",
+            "employment"
+        ],
+        "education_queries": [
+            "degree",
+            "education",
+            "college",
+            "university",
+            "course"
+        ],
+        "interview_queries": [
+            "interview",
+            "resume",
+            "cv",
+            "job search",
+            "apply"
+        ]
+    },
+    "industry_trends": {
+        "high_demand_skills_2024": [
+            "Artificial Intelligence/Machine Learning",
+            "Cloud Computing (AWS/Azure/GCP)",
+            "Cybersecurity",
+            "Data Science & Analytics",
+            "VLSI & Embedded Systems",
+            "Robotics & Industrial Automation",
+            "Sustainability & Green Energy",
+            "DevOps & SRE"
+        ]
+    }
+}

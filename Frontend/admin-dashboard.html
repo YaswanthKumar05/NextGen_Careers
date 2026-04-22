@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen Admin Dashboard</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000000;
+            color: #e5e7eb;
+        }
+
+        .themed-background {
+            background-color: #0d1117;
+            background-image:
+                radial-gradient(at 90% 10%, rgba(30, 64, 175, 0.15) 0%, transparent 60%),
+                radial-gradient(at 10% 100%, rgba(59, 7, 100, 0.25) 0%, transparent 50%);
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .stat-card {
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Resume Preview CSS */
+        .resume-preview-panel {
+            width: 210mm;
+            min-height: 297mm;
+            background-color: #ffffff;
+            color: #111827;
+            padding: 12mm 15mm;
+            box-sizing: border-box;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            flex-shrink: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tpl-classic {
+            font-family: 'Times New Roman', serif;
+        }
+
+        .tpl-classic .res-name {
+            color: #2b6cb0;
+            font-size: 26pt;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        .tpl-classic .res-section {
+            color: #2b6cb0;
+            font-size: 13pt;
+            border-bottom: 1px solid #9ca3af;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .tpl-classic .res-item-title {
+            font-weight: bold;
+            font-size: 11pt;
+        }
+
+        .resume-date {
+            float: right;
+            font-size: 10pt;
+            font-weight: normal;
+        }
+
+        .resume-bullet-list {
+            margin-left: 18px;
+            list-style-type: disc;
+            font-size: 10pt;
+            color: #374151;
+        }
+
+        .resume-bullet-list li {
+            margin-bottom: 1px;
+            text-align: justify;
+        }
+
+        .skills-grid {
+            margin-top: 4px;
+            display: grid;
+            grid-template-columns: 210px 1fr;
+            gap: 10px;
+            font-size: 10pt;
+            margin-bottom: 3px;
+        }
+
+        .skills-label {
+            font-weight: bold;
+            color: #111827;
+        }
+    </style>
+</head>
+
+<body class="flex min-h-screen themed-background font-sans text-gray-200">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-gray-900 border-r border-gray-800 text-white flex flex-col hidden md:flex flex-shrink-0">
+        <div class="h-16 flex items-center justify-center border-b border-gray-800 bg-gray-900">
+            <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
+                NextGen Admin</h1>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-2">
+            <a href="#" data-target="view-dashboard"
+                class="sidebar-link active flex items-center px-4 py-3 text-sm font-medium rounded-lg text-white bg-indigo-600 transition-colors">
+                <i class="fas fa-chart-line w-6"></i> Dashboard
+            </a>
+            <a href="#" data-target="view-users"
+                class="sidebar-link flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white transition-colors">
+                <i class="fas fa-users w-6"></i> Users
+            </a>
+            <a href="#" data-target="view-analytics"
+                class="sidebar-link flex items-center px-4 py-3 text-sm font-medium rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white transition-colors">
+                <i class="fas fa-chart-bar w-6"></i> Analytics
+            </a>
+        </nav>
+        <div class="p-4 border-t border-gray-800 bg-gray-900">
+            <a href="/api/admin/logout"
+                class="flex items-center px-4 py-3 text-sm font-medium rounded-lg text-red-400 hover:bg-gray-800 transition-colors">
+                <i class="fas fa-sign-out-alt w-6"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-screen overflow-y-auto w-full">
+        <!-- Header -->
+        <header
+            class="h-16 border-b border-gray-700 bg-[#0d1117] flex items-center justify-between px-6 lg:px-8 flex-shrink-0">
+            <h2 id="page-title" class="text-xl font-bold text-gray-200">Platform Overview</h2>
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gray-400 hover:text-white">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </header>
+
+        <!-- Dynamic Content Area -->
+        <div class="p-6 lg:p-8 space-y-8">
+
+            <!-- DASHBOARD VIEW -->
+            <div id="view-dashboard" class="view-section">
+                <!-- Statistics Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- Total Users -->
+                    <div
+                        class="stat-card rounded-xl p-6 flex items-center space-x-4 hover:border-blue-500/50 transition duration-300">
+                        <div class="p-3 bg-blue-900/50 text-blue-400 rounded-lg">
+                            <i class="fas fa-users text-2xl w-8 text-center"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-400">Total Users</p>
+                            <p class="text-2xl font-bold text-white" id="stat-users">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Total Resumes -->
+                    <div
+                        class="stat-card rounded-xl p-6 flex items-center space-x-4 hover:border-emerald-500/50 transition duration-300">
+                        <div class="p-3 bg-emerald-900/50 text-emerald-400 rounded-lg">
+                            <i class="fas fa-file-alt text-2xl w-8 text-center"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-400">Total Resumes</p>
+                            <p class="text-2xl font-bold text-white" id="stat-resumes">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Total Downloads -->
+                    <div
+                        class="stat-card rounded-xl p-6 flex items-center space-x-4 hover:border-purple-500/50 transition duration-300">
+                        <div class="p-3 bg-purple-900/50 text-purple-400 rounded-lg">
+                            <i class="fas fa-download text-2xl w-8 text-center"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-400">Total Downloads</p>
+                            <p class="text-2xl font-bold text-white" id="stat-downloads">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Active Users -->
+                    <div
+                        class="stat-card rounded-xl p-6 flex items-center space-x-4 hover:border-amber-500/50 transition duration-300 relative group cursor-help">
+                        <!-- Tooltip -->
+                        <div
+                            class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 hidden group-hover:block w-48 p-2 bg-gray-900 border border-gray-700 text-xs text-center text-gray-300 rounded-lg shadow-xl z-10">
+                            Users with active sessions currently logged in via the database store.
+                        </div>
+                        <div class="p-3 bg-amber-900/50 text-amber-400 rounded-lg">
+                            <i class="fas fa-user-check text-2xl w-8 text-center"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-400">Active Sessions</p>
+                            <p class="text-2xl font-bold text-white" id="stat-active">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Combined Preview Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Skills Preview -->
+                    <div class="stat-card rounded-xl p-6 lg:col-span-1 cursor-pointer hover:border-indigo-500/50 transition duration-300"
+                        onclick="switchTab('view-analytics')">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-bold text-white">Top In-Demand Skills</h3>
+                            <i class="fas fa-arrow-right text-gray-500"></i>
+                        </div>
+                        <div class="relative h-64 w-full">
+                            <canvas id="skillsChartPreview"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Users Preview -->
+                    <div class="stat-card rounded-xl lg:col-span-2 overflow-hidden flex flex-col cursor-pointer hover:border-indigo-500/50 transition duration-300"
+                        onclick="switchTab('view-users')">
+                        <div class="p-6 border-b border-gray-700 flex justify-between items-center bg-gray-800/30">
+                            <h3 class="text-lg font-bold text-white">Recent Registrations</h3>
+                            <i class="fas fa-arrow-right text-gray-500"></i>
+                        </div>
+                        <div class="overflow-x-auto flex-1 bg-gray-900/20">
+                            <table class="w-full text-sm text-left text-gray-400">
+                                <thead class="text-xs text-gray-300 uppercase bg-gray-800/50 border-b border-gray-700">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-3 font-semibold tracking-wider">Name</th>
+                                        <th scope="col" class="px-6 py-3 font-semibold tracking-wider">Email</th>
+                                        <th scope="col" class="px-6 py-3 font-semibold tracking-wider">Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentUsersPreviewTable" class="divide-y divide-gray-800">
+                                    <tr class="hover:bg-gray-800/50 transition-colors">
+                                        <td colspan="3" class="px-6 py-4 text-center">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- USERS VIEW -->
+            <div id="view-users" class="view-section hidden">
+                <div class="stat-card rounded-xl overflow-hidden flex flex-col">
+                    <div class="p-6 border-b border-gray-700 flex justify-between items-center bg-gray-800/30">
+                        <h3 class="text-lg font-bold text-white">Complete User Directory</h3>
+                        <span class="text-sm text-indigo-400 font-semibold" id="user-directory-count">Loading...</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-400">
+                            <thead class="text-xs text-gray-300 uppercase bg-gray-800/50 border-b border-gray-700">
+                                <tr>
+                                    <th scope="col" class="px-6 py-4 font-semibold tracking-wider">ID</th>
+                                    <th scope="col" class="px-6 py-4 font-semibold tracking-wider">Name</th>
+                                    <th scope="col" class="px-6 py-4 font-semibold tracking-wider">Email</th>
+                                    <th scope="col" class="px-6 py-4 font-semibold tracking-wider">Registration Date
+                                    </th>
+                                    <th scope="col" class="px-6 py-4 font-semibold tracking-wider text-center">Saved
+                                        Resumes</th>
+                                    <th scope="col" class="px-6 py-4 font-semibold tracking-wider text-center">Action
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="fullUsersTableBody" class="divide-y divide-gray-800">
+                                <!-- Populated by JS -->
+                                <tr class="hover:bg-gray-800/50 transition-colors">
+                                    <td colspan="6" class="px-6 py-8 text-center text-gray-500 italic">Loading
+                                        comprehensive
+                                        user data...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANALYTICS VIEW -->
+            <div id="view-analytics" class="view-section hidden">
+                <div class="stat-card rounded-xl p-6">
+                    <h3 class="text-xl font-bold text-white mb-2">Detailed Skill Analytics</h3>
+                    <p class="text-gray-400 text-sm mb-8">Frequency breakdown of extracted skills from all
+                        user-generated resumes.</p>
+
+                    <div class="relative w-full" style="height: 500px;">
+                        <canvas id="skillsChartFull"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- USER DETAILS MODAL -->
+        <div id="user-details-modal"
+            class="fixed inset-0 z-50 bg-gray-900/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+            <div
+                class="stat-card rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden border border-gray-700">
+                <!-- Modal Header -->
+                <div class="flex justify-between items-center p-6 border-b border-gray-700 bg-gray-800/50">
+                    <h3 class="text-xl font-bold text-white">User Profile Details</h3>
+                    <button onclick="closeUserDetailsModal()"
+                        class="text-gray-400 hover:text-white transition-colors focus:outline-none">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body (Scrollable) -->
+                <div class="p-6 overflow-y-auto flex-1 bg-[#0d1117]">
+
+                    <div id="modal-loading-state" class="text-center py-12">
+                        <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-500 mb-4">
+                        </div>
+                        <p class="text-gray-400">Fetching comprehensive user data...</p>
+                    </div>
+
+                    <div id="modal-content-state" class="hidden space-y-8">
+
+                        <!-- Personal Info Group -->
+                        <div class="bg-gray-800/50 p-6 rounded-lg border border-gray-700 shadow-sm">
+                            <h4
+                                class="text-sm font-bold text-indigo-400 uppercase tracking-wider mb-4 border-b border-gray-600 pb-2">
+                                Account Information</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div><span class="text-xs text-gray-400 block">Full Name</span><span id="modal-name"
+                                        class="font-medium text-gray-200">-</span></div>
+                                <div><span class="text-xs text-gray-400 block">Email Address</span><span
+                                        id="modal-email" class="font-medium text-gray-200">-</span></div>
+                                <div><span class="text-xs text-gray-400 block">Account Created</span><span
+                                        id="modal-created" class="font-medium text-gray-200">-</span></div>
+                                <div><span class="text-xs text-gray-400 block">Career Goal</span><span id="modal-goal"
+                                        class="font-medium text-gray-200">-</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Resume Info Group -->
+                        <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 shadow-lg text-white">
+                            <div class="flex justify-between items-end mb-4 border-b border-gray-600 pb-2">
+                                <h4 class="text-sm font-bold text-indigo-400 uppercase tracking-wider">Associated Resume
+                                    Details</h4>
+                                <span id="modal-resume-status"
+                                    class="bg-gray-900 border border-gray-700 text-xs px-2 py-1 rounded">-</span>
+                            </div>
+
+                            <div id="modal-resume-content" class="hidden">
+                                <!-- The rendered A4 Resume block -->
+                                <div
+                                    class="mt-4 flex justify-center bg-gray-900 border border-gray-700 p-4 rounded-lg overflow-x-auto shadow-inner">
+                                    <div id="resume-preview"
+                                        class="resume-preview-panel tpl-classic transform scale-[0.8] sm:scale-100 origin-top shadow-xl text-left bg-white text-gray-900">
+                                        <div id="resume-content-rendered">
+                                            <!-- Injected via JS -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="modal-no-resume-content" class="text-center py-6 text-gray-400 italic hidden">
+                                <i class="fas fa-file-excel text-3xl mb-2 opacity-50 block text-gray-500"></i>
+                                This user has not generated a resume yet.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let fullSkillsData = [];
+        let fullUsersData = [];
+        let charts = {};
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchDashboardData();
+            setupTabs();
+        });
+
+        function setupTabs() {
+            const links = document.querySelectorAll('.sidebar-link');
+            const sections = document.querySelectorAll('.view-section');
+            const pageTitle = document.getElementById('page-title');
+
+            const titles = {
+                'view-dashboard': 'Platform Overview',
+                'view-users': 'User Management',
+                'view-analytics': 'Platform Analytics'
+            };
+
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('data-target');
+                    switchTab(targetId);
+                });
+            });
+        }
+
+        function switchTab(targetId) {
+            const links = document.querySelectorAll('.sidebar-link');
+            const sections = document.querySelectorAll('.view-section');
+            const pageTitle = document.getElementById('page-title');
+
+            const titles = {
+                'view-dashboard': 'Platform Overview',
+                'view-users': 'User Management',
+                'view-analytics': 'Platform Analytics'
+            };
+
+            // Remove active states
+            links.forEach(l => {
+                l.classList.remove('active', 'bg-gray-800', 'text-white');
+                l.classList.add('text-gray-400');
+            });
+            sections.forEach(s => s.classList.add('hidden'));
+
+            // Set active state
+            const activeLink = document.querySelector(`[data-target="${targetId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active', 'bg-gray-800', 'text-white');
+                activeLink.classList.remove('text-gray-400', 'hover:bg-gray-800', 'hover:text-white');
+            }
+            const activeSection = document.getElementById(targetId);
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+            }
+
+            // Update Title
+            pageTitle.innerText = titles[targetId] || 'Dashboard';
+
+            // Re-render chart if switching to analytics to fix sizing issues
+            if (targetId === 'view-analytics' && fullSkillsData.length > 0) {
+                renderSkillsChart(fullSkillsData, 'skillsChartFull', true);
+            }
+        }
+
+        async function fetchDashboardData() {
+            try {
+                // Fetch Stats
+                const statsRes = await fetch('/api/admin/stats');
+                if (statsRes.status === 401) {
+                    window.location.href = '/admin-login';
+                    return;
+                }
+                const stats = await statsRes.json();
+
+                document.getElementById('stat-users').innerText = stats.totalUsers || 0;
+                document.getElementById('stat-resumes').innerText = stats.totalResumes || 0;
+                document.getElementById('stat-downloads').innerText = stats.totalDownloads || 0;
+                document.getElementById('stat-active').innerText = stats.activeUsers || 0;
+
+                // Fetch Top Skills
+                const skillsRes = await fetch('/api/admin/top-skills');
+                fullSkillsData = await skillsRes.json();
+                renderSkillsChart(fullSkillsData.slice(0, 5), 'skillsChartPreview', false);
+
+                // Fetch Recent Users (All for full view)
+                const usersRes = await fetch('/api/admin/all-users'); // New API endpoint
+                if (usersRes.ok) {
+                    fullUsersData = await usersRes.json();
+                    renderRecentUsers(fullUsersData.slice(0, 5), 'recentUsersPreviewTable', true);
+                    renderRecentUsers(fullUsersData, 'fullUsersTableBody', false);
+                    document.getElementById('user-directory-count').innerText = `${fullUsersData.length} Total Users`;
+                } else {
+                    // Fallback to recent users if all-users fails
+                    const recentRes = await fetch('/api/admin/recent-users');
+                    const recentData = await recentRes.json();
+                    renderRecentUsers(recentData, 'recentUsersPreviewTable', true);
+                    renderRecentUsers(recentData, 'fullUsersTableBody', false);
+                    document.getElementById('user-directory-count').innerText = `Top ${recentData.length} Users`;
+                }
+
+            } catch (error) {
+                console.error("Error fetching dashboard data:", error);
+            }
+        }
+
+        function renderSkillsChart(skills, canvasId, detailed) {
+            const ctx = document.getElementById(canvasId).getContext('2d');
+
+            if (charts[canvasId]) {
+                charts[canvasId].destroy();
+            }
+
+            // Handle empty data
+            if (!skills || skills.length === 0) {
+                const container = document.getElementById(canvasId).parentElement;
+
+                // Clear out the canvas entirely and replace with fallback message if not already there
+                if (!document.getElementById(`fallback-${canvasId}`)) {
+                    const fallback = document.createElement('div');
+                    fallback.id = `fallback-${canvasId}`;
+                    fallback.className = 'absolute inset-0 flex items-center justify-center text-sm text-gray-400 italic bg-gray-900/50 rounded-xl border border-dashed border-gray-700';
+                    fallback.innerText = 'No skills data available yet.';
+                    container.appendChild(fallback);
+                }
+                document.getElementById(canvasId).style.display = 'none';
+                return;
+            } else {
+                const fallback = document.getElementById(`fallback-${canvasId}`);
+                if (fallback) fallback.remove();
+                document.getElementById(canvasId).style.display = 'block';
+            }
+
+            const labels = skills.map(s => s.skill);
+            const data = skills.map(s => s.count);
+
+            charts[canvasId] = new Chart(ctx, {
+                type: detailed ? 'bar' : 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Skill Frequency',
+                        data: data,
+                        backgroundColor: detailed ? 'rgba(59, 130, 246, 0.5)' : [
+                            'rgba(59, 130, 246, 0.7)', 'rgba(16, 185, 129, 0.7)', 'rgba(139, 92, 246, 0.7)',
+                            'rgba(245, 158, 11, 0.7)', 'rgba(236, 72, 153, 0.7)'
+                        ],
+                        borderColor: detailed ? 'rgba(59, 130, 246, 1)' : '#fff',
+                        borderWidth: 1,
+                        borderRadius: detailed ? 4 : 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: detailed ? {
+                        y: { beginAtZero: true, grid: { display: false } },
+                        x: { grid: { display: false } }
+                    } : undefined,
+                    plugins: {
+                        legend: { display: detailed ? false : true, position: 'right' }
+                    }
+                }
+            });
+        }
+
+        function renderRecentUsers(users, tbodyId, isPreview) {
+            const tbody = document.getElementById(tbodyId);
+            tbody.innerHTML = '';
+
+            if (users.length === 0) {
+                tbody.innerHTML = `<tr class="hover:bg-gray-800/50 border-b border-gray-800"><td colspan="${isPreview ? 3 : 6}" class="px-6 py-4 text-center text-gray-500 italic">No users found.</td></tr>`;
+                return;
+            }
+
+            users.forEach(user => {
+                const date = new Date(user.createdAt).toLocaleDateString();
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-gray-800/50 border-b border-gray-800 transition-colors';
+
+                const displayId = user.id ? user.id.slice(-6).toUpperCase() : 'N/A';
+                const nameFallback = user.name || 'Anonymous User';
+
+                if (isPreview) {
+                    tr.innerHTML = `
+                        <td class="px-6 py-3 font-medium text-gray-300 whitespace-nowrap">${nameFallback}</td>
+                        <td class="px-6 py-3 truncate max-w-[150px] text-gray-400">${user.email}</td>
+                        <td class="px-6 py-3 text-gray-400">${date}</td>
+                    `;
+                } else {
+                    tr.innerHTML = `
+                        <td class="px-6 py-4 font-mono text-gray-500">${displayId}</td>
+                        <td class="px-6 py-4 font-medium text-gray-300 whitespace-nowrap">${nameFallback}</td>
+                        <td class="px-6 py-4 text-gray-400">${user.email}</td>
+                        <td class="px-6 py-4 text-gray-400">${date}</td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="bg-indigo-900/50 text-indigo-400 border border-indigo-700/50 text-xs font-medium px-2.5 py-0.5 rounded-full">${user.resume_count}</span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <button onclick="openUserDetails('${user.id}')" title="View Full Resume" class="text-indigo-400 hover:text-white font-medium text-xs w-8 h-8 flex items-center justify-center border border-indigo-500 rounded-full hover:bg-indigo-500 transition-colors mx-auto">
+                                <i class="fas fa-eye text-sm"></i>
+                            </button>
+                        </td>
+                    `;
+                }
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Logic for constructing the A4 Resume inside the modal 
+        function renderResumePreviewHtml(data) {
+            const res = data.resume;
+            const user = data.user;
+
+            if (!res) return '';
+
+            const name = user.fullName || 'Anonymous User';
+            const email = user.email || 'N/A';
+            const mobile = (res.personalDetails && res.personalDetails.mobile) || '';
+            const loc = (res.personalDetails && [res.personalDetails.city, res.personalDetails.state, res.personalDetails.country].filter(Boolean).join(', ')) || '';
+            const summary = (res.personalDetails && res.personalDetails.summary) ? res.personalDetails.summary : '';
+
+            let html = `
+                <div class="header-section text-center mb-6">
+                    <h1 class="res-name uppercase mb-2">${name}</h1>
+                    <div class="text-[9pt] text-gray-700 flex justify-center gap-2 flex-wrap items-center">
+                        ${loc ? `<span><i class="fas fa-map-marker-alt mr-1"></i>${loc}</span><span class="text-gray-400">|</span>` : ''}
+                        <span><i class="fas fa-envelope mr-1"></i>${email}</span>
+                        ${mobile ? `<span class="text-gray-400">|</span><span><i class="fas fa-phone mr-1"></i>${mobile}</span>` : ''}
+                    </div>
+                </div>
+            `;
+
+            if (summary) {
+                html += `
+                    <div class="res-section uppercase">Overview</div>
+                    <p class="text-[10pt] mt-2 text-justify leading-relaxed text-gray-800">${summary}</p>
+                `;
+            }
+
+            if (res.skills) {
+                html += `
+                    <div class="res-section uppercase">Technical Expertise</div>
+                    <div class="mt-2 text-[10pt] text-gray-800">
+                        <div class="skills-grid">
+                            <span class="skills-label">Extracted Skills:</span>
+                            <span>${res.skills}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (res.experience && res.experience.length > 0) {
+                html += `<div class="res-section uppercase">Experience</div><div class="mt-2">`;
+                res.experience.forEach(exp => {
+                    html += `
+                        <div class="mb-4">
+                            <div class="flex justify-between font-bold">
+                                <span class="res-item-title">${exp.company} | ${exp.title}</span>
+                                <span class="resume-date italic text-gray-600">${exp.dates || ''}</span>
+                            </div>
+                            <div class="text-xs text-gray-500 italic mb-1">${exp.location || ''}</div>
+                            <ul class="resume-bullet-list">
+                                ${(exp.description || '').split('\\n').filter(b => b.trim()).map(b => `<li>${b.trim()}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            if (res.projects && res.projects.length > 0) {
+                html += `<div class="res-section uppercase">Notable Projects</div><div class="mt-2 text-gray-800">`;
+                res.projects.forEach(proj => {
+                    html += `
+                        <div class="mb-3">
+                            <div class="flex justify-between font-bold">
+                                <span class="res-item-title">${proj.title}</span>
+                                <span class="resume-date text-blue-700">${proj.tech || ''}</span>
+                            </div>
+                            <ul class="resume-bullet-list">
+                                ${(proj.description || '').split('\\n').filter(b => b.trim()).map(b => `<li>${b.trim()}</li>`).join('')}
+                            </ul>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            if (res.education && res.education.length > 0) {
+                html += `<div class="res-section uppercase">Education</div><div class="mt-2 text-gray-800">`;
+                res.education.forEach(edu => {
+                    html += `
+                        <div class="mb-2">
+                            <div class="flex justify-between font-bold">
+                                <span class="res-item-title">• ${edu.degree}</span>
+                                <span class="resume-date">${edu.year || ''}</span>
+                            </div>
+                            <div class="ml-5 text-[10pt]">${edu.college} ${edu.gpa ? '(' + edu.gpa + ')' : ''}</div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            if (res.certifications && res.certifications.length > 0) {
+                html += `<div class="res-section uppercase">Certifications</div><div class="mt-2 text-gray-800"><ul class="resume-bullet-list">`;
+                res.certifications.forEach(cert => {
+                    html += `<li><strong>${cert.name}</strong>${cert.platform ? ` - ${cert.platform}` : ''}</li>`;
+                });
+                html += `</ul></div>`;
+            }
+
+            return html;
+        }
+
+        async function openUserDetails(userId) {
+            const modal = document.getElementById('user-details-modal');
+            const loader = document.getElementById('modal-loading-state');
+            const content = document.getElementById('modal-content-state');
+
+            // Show modal & loader
+            modal.classList.remove('hidden');
+            loader.classList.remove('hidden');
+            content.classList.add('hidden');
+
+            try {
+                const res = await fetch(`/api/admin/user/${userId}`);
+                if (!res.ok) throw new Error('Failed to fetch user');
+                const data = await res.json();
+
+                // Populate Logic
+                document.getElementById('modal-name').textContent = data.user.fullName || 'Anonymous';
+                document.getElementById('modal-email').textContent = data.user.email || 'N/A';
+                document.getElementById('modal-created').textContent = new Date(data.user.createdAt).toLocaleString();
+                document.getElementById('modal-goal').textContent = data.user.careerGoal || 'Not specified';
+
+                const rContent = document.getElementById('modal-resume-content');
+                const rNoContent = document.getElementById('modal-no-resume-content');
+                const rStatus = document.getElementById('modal-resume-status');
+
+                if (data.resume) {
+                    rStatus.textContent = 'Active Resume Available';
+                    rStatus.className = 'bg-emerald-900/50 text-emerald-400 border border-emerald-800 text-xs px-2 py-1 rounded';
+                    rContent.classList.remove('hidden');
+                    rNoContent.classList.add('hidden');
+
+                    const container = document.getElementById('resume-content-rendered');
+                    const previewPanel = document.getElementById('resume-preview');
+
+                    // Apply the saved template class
+                    const templateClass = data.resume.template || 'tpl-classic';
+                    previewPanel.className = `resume-preview-panel ${templateClass} transform scale-[0.8] sm:scale-100 origin-top shadow-xl text-left bg-white text-gray-900`;
+
+                    container.innerHTML = renderResumePreviewHtml(data);
+
+                } else {
+                    rStatus.textContent = 'No Resume Found';
+                    rStatus.className = 'bg-gray-700 text-gray-300 border border-gray-600 text-xs px-2 py-1 rounded';
+                    rContent.classList.add('hidden');
+                    rNoContent.classList.remove('hidden');
+                }
+
+                // Hide loader, show content
+                loader.classList.add('hidden');
+                content.classList.remove('hidden');
+
+            } catch (error) {
+                console.error(error);
+                loader.innerHTML = `
+                    <i class="fas fa-exclamation-triangle text-red-500 text-3xl mb-2"></i>
+                    <p class="text-red-500 font-bold">Error loading user profile</p>
+                    <p class="text-gray-500 text-xs mt-2">${error.message}</p>
+                `;
+            }
+        }
+
+        function closeUserDetailsModal() {
+            const modal = document.getElementById('user-details-modal');
+            modal.classList.add('hidden');
+            // reset loader for next time
+            document.getElementById('modal-loading-state').innerHTML = '<div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-500 mb-4"></div><p class="text-gray-500">Fetching comprehensive user data...</p>';
+        }
+    </script>
+</body>
+
+</html>

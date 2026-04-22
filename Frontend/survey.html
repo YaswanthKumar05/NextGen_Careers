@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Assessment Survey - NextGen Careers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117;
+            color: #e5e7eb;
+        }
+
+        .themed-background {
+            background-color: #0d1117;
+            background-image:
+                radial-gradient(at 90% 10%, rgba(30, 64, 175, 0.15) 0%, transparent 60%),
+                radial-gradient(at 10% 100%, rgba(59, 7, 100, 0.25) 0%, transparent 50%);
+            background-repeat: no-repeat;
+            background-size: cover;
+            min-height: 100vh;
+        }
+
+        .survey-card {
+            background-color: #111827;
+            border: 1px solid #374151;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+        }
+
+        .option-btn {
+            background-color: #374151;
+            border: 1px solid #4b5563;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            background-color: #4b5563;
+            border-color: #6366f1;
+        }
+
+        .option-btn.selected {
+            background-color: #6366f1;
+            border-color: #818cf8;
+            color: white;
+        }
+
+        .progress-bar {
+            background-color: #6366f1;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="themed-background flex items-center justify-center p-4">
+    <div id="surveyContainer" class="survey-card w-full max-w-2xl p-8 rounded-2xl">
+        <div id="introView">
+            <h2 class="text-3xl font-bold text-white mb-4">Personalize Your Experience</h2>
+            <p class="text-gray-400 mb-8">Tell us about your preferences and thoughts on <span id="targetGoalText"
+                    class="text-indigo-400 font-bold"></span>. This helps us tailor the recommendations just for you.
+            </p>
+            <button onclick="startSurvey()"
+                class="w-full py-4 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-lg font-bold transition shadow-lg">Get
+                Started</button>
+        </div>
+
+        <div id="questionView" class="hidden">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-sm font-medium text-gray-400">Step <span id="currentStep">1</span> of 10</span>
+                <span id="progressText" class="text-sm font-medium text-indigo-400">10%</span>
+            </div>
+            <div class="w-full bg-gray-700 h-2 rounded-full mb-8">
+                <div id="skillProgressBar" class="progress-bar h-2 rounded-full" style="width: 10%"></div>
+            </div>
+            <h3 id="questionText" class="text-xl font-bold text-white mb-6"></h3>
+            <div id="optionsContainer" class="space-y-4"></div>
+            <div class="mt-8 flex justify-between">
+                <button id="prevBtn" onclick="prevQuestion()"
+                    class="px-6 py-2 text-gray-400 hover:text-white transition hidden">Back</button>
+                <button id="nextBtn" onclick="nextQuestion()" disabled
+                    class="px-8 py-2 bg-indigo-600 rounded-lg font-bold disabled:opacity-50 disabled:cursor-not-allowed ml-auto">Next</button>
+            </div>
+        </div>
+
+        <div id="loadingView" class="hidden text-center py-10">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
+            <p class="text-lg text-gray-300">Calculating your personalized path...</p>
+        </div>
+    </div>
+
+    <script>
+        const questionBank = {
+            // --- CSE ---
+            'Software Engineer': [
+                { q: "How comfortable are you with concepts like Variables, Loops, and Functions?", o: ["Never heard of them", "Basic understanding", "Can write simple programs", "Mastered them"], a: 3 },
+                { q: "Have you worked with Data Structures like Arrays or Linked Lists?", o: ["No", "Know conceptually", "Used Arrays", "Used many structures"], a: 3 },
+                { q: "What is your experience with Object-Oriented Programming (Classes/Objects)?", o: ["What is OOP?", "Basic idea", "Used it in projects", "Expert level"], a: 2 },
+                { q: "How familiar are you with Version Control (Git/GitHub)?", o: ["Never used", "Know simple commands", "Use it daily", "Advanced workflow"], a: 2 },
+                { q: "Have you ever built a project that connects to a database?", o: ["No", "Watched tutorials", "Built simple CRUD apps", "Complex architectures"], a: 2 },
+                { q: "Do you understand Time/Space complexity (Big O notation)?", o: ["No", "Basic idea", "Can analyze simple loops", "In-depth knowledge"], a: 2 },
+                { q: "How often do you debug code independently?", o: ["Rarely", "Sometimes with help", "Usually on my own", "Very confident"], a: 2 },
+                { q: "Have you explored Web or Mobile development frameworks?", o: ["None", "Just started", "Built 1-2 apps", "Built multiple professional apps"], a: 2 },
+                { q: "How familiar are you with Unit Testing?", o: ["Never heard", "Know importance", "Written some tests", "Use TDD regularly"], a: 2 },
+                { q: "Can you design a basic system (e.g., URL shortener)?", o: ["No", "Vague idea", "Can sketch basic components", "Expert at system design"], a: 2 }
+            ],
+            'Data Scientist': [
+                { q: "How comfortable are you with Python or R for data analysis?", o: ["Not at all", "Basic syntax", "Used Pandas/NumPy", "Professional level"], a: 2 },
+                { q: "Do you understand basic Statistics (Mean, Median, Standard Deviation)?", o: ["No", "High school level", "Applied in analysis", "Expert level"], a: 2 },
+                { q: "What is your knowledge of SQL for data extraction?", o: ["None", "Basic SELECT", "Joins/Aggregations", "Optimizing complex queries"], a: 2 },
+                { q: "Have you ever used visualization libraries like Matplotlib or Seaborn?", o: ["No", "Simple plots", "Custom dashboards", "Scientific publication level"], a: 2 },
+                { q: "Do you know what Linear Regression is?", o: ["No", "Basic concept", "Built models", "Can explain math behind it"], a: 2 },
+                { q: "Are you familiar with Data Cleaning techniques?", o: ["No", "Handled nulls", "Regularly pipeline data", "Advanced feature engineering"], a: 2 },
+                { q: "What is your experience with Machine Learning libraries like Scikit-Learn?", o: ["None", "Just following tutorials", "Built projects", "Expert level"], a: 2 },
+                { q: "Do you understand Probability distributions?", o: ["No", "Vague idea", "Confident with basics", "In-depth understanding"], a: 2 },
+                { q: "Have you ever worked with Big Data tools (Spark/Hadoop)?", o: ["No", "Know conceptually", "Used in projects", "Production level"], a: 2 },
+                { q: "Can you explain the difference between Supervised and Unsupervised learning?", o: ["No", "Basic idea", "Clear understanding", "Expert"], a: 2 }
+            ],
+            'AI/ML Engineer': [
+                { q: "How well do you know Linear Algebra and Calculus?", o: ["Not well", "Basic understanding", "Strong foundation", "Expert level"], a: 2 },
+                { q: "Have you used Deep Learning frameworks like TensorFlow or PyTorch?", o: ["No", "Basic tutorials", "Built CNNs/RNNs", "Expert level"], a: 2 },
+                { q: "What is your understanding of Gradient Descent?", o: ["None", "Conceptual idea", "Implemented from scratch", "Expert at optimization"], a: 2 },
+                { q: "Do you understand Model Overfitting and Underfitting?", o: ["No", "Basic idea", "Know regularization techniques", "Expert"], a: 2 },
+                { q: "Have you ever deployed an ML model to production?", o: ["No", "Used Flask/Heroku once", "Use AWS/GCP/Azure MLOps", "Full pipeline expert"], a: 2 },
+                { q: "What is your experience with Natural Language Processing (NLP)?", o: ["None", "Simple text cleaning", "Used Transformers/BERT", "Expert level"], a: 2 },
+                { q: "Do you know how to handle Imbalanced Datasets?", o: ["No", "Vague idea", "Confident with SMOTE/Weights", "Expert"], a: 2 },
+                { q: "How familiar are you with Reinforcement Learning?", o: ["Not at all", "Know conceptually", "Built simple agents", "Expert level"], a: 2 },
+                { q: "Can you analyze a model's performance using ROC/AUC curves?", o: ["No", "Yes, basically", "In-depth analysis", "Expert"], a: 2 },
+                { q: "Have you explored Computer Vision beyond basic tutorials?", o: ["No", "Simple projects", "Advanced research/projects", "Expert"], a: 2 }
+            ],
+            'Cyber Security Specialist': [
+                { q: "Do you understand the OSI Model and networking protocols (TCP/IP)?", o: ["Vaguely", "Know the 7 layers", "Can explain protocol details", "Expert level"], a: 2 },
+                { q: "Have you used any Linux distribution for security tasks?", o: ["No", "Just basic CLI", "Comfortable with Kali/Parrot", "Expert level"], a: 2 },
+                { q: "What is your knowledge of encryption (AES, RSA, Hashing)?", o: ["Basic idea", "Know difference between sym/asym", "Can implement or use them", "Expert at cryptography"], a: 2 },
+                { q: "Have you ever performed a basic vulnerability scan?", o: ["No", "Heard of tools like Nmap", "Used tools like Nessus/OpenVAS", "Can perform manual audits"], a: 2 },
+                { q: "Do you know what OWASP Top 10 refers to?", o: ["No", "Vague idea", "Know most vulnerabilities", "Can mitigate all of them"], a: 2 },
+                { q: "Experience with Firewalls and Intrusion Detection Systems?", o: ["None", "Conceptual knowledge", "Configured basic rules", "Advanced SOC experience"], a: 2 },
+                { q: "How familiar are you with Scripting for automation (Python/Bash)?", o: ["No", "Basic loops", "Built security scripts", "Expert automation"], a: 2 },
+                { q: "Do you understand the concept of Social Engineering?", o: ["No", "Yes, basically", "Aware of attack vectors", "Conducted phishing sims"], a: 2 },
+                { q: "Knowledge of cloud security principles (IAM, VPC)?", o: ["None", "Basic idea", "Secured cloud apps", "Cloud security expert"], a: 2 },
+                { q: "Have you tried Capture The Flag (CTF) challenges?", o: ["No", "A few times", "Regular participant", "Consistently rank high"], a: 2 }
+            ],
+            // --- ECE ---
+            'Embedded Systems Engineer': [
+                { q: "How comfortable are you with C programming for microcontrollers?", o: ["No experience", "Basic syntax", "Intermediate/Pointers", "Advanced/Embedded C"], a: 2 },
+                { q: "Do you understand Microcontrollers (e.g., 8051, Arduino, STM32)?", o: ["No", "Conceptual", "Built projects", "Expert"], a: 2 },
+                { q: "Can you read a basic Circuit Schematic?", o: ["No", "Some components", "Confidently", "Design complex ones"], a: 2 },
+                { q: "Do you know about communication protocols like I2C, SPI, or UART?", o: ["No", "Heard of them", "Implemented in projects", "Expert"], a: 2 },
+                { q: "Have you ever used an Oscilloscope or Multimeter?", o: ["No", "Basic use", "Regular use", "Expert"], a: 2 },
+                { q: "Do you understand RTOS concepts?", o: ["No", "Basic idea", "Used in projects", "Advanced usage"], a: 2 },
+                { q: "Have you worked with ASSEMBLY language?", o: ["No", "A little", "Moderate usage", "Extensive usage"], a: 1 },
+                { q: "Experience with PCB designing tools (Eagle, Altium)?", o: ["None", "Basic", "Intermediate", "Professional"], a: 2 },
+                { q: "Understand Interrupts and Timers?", o: ["No", "Basic", "Intermediate", "Expert"], a: 2 },
+                { q: "Can you write Drivers from scratch?", o: ["No", "Simple ones", "Most peripheral drivers", "System architect"], a: 2 }
+            ],
+            'VLSI Engineer': [
+                { q: "Knowledge of Digital Logic Design (Gates, Flip-flops, K-maps)?", o: ["Basic", "Intermediate/FSMs", "Strong/Optimization", "Expert"], a: 3 },
+                { q: "Have you used Hardware Description Languages (Verilog/VHDL)?", o: ["No", "Basic syntax", "Built RTL modules", "Expert level"], a: 2 },
+                { q: "Do you understand CMOS technology and Fabrication process?", o: ["No", "Conceptual idea", "In-depth physics/logic", "Expert"], a: 2 },
+                { q: "Experience with EDA tools (Xilinx, Cadence, Synopsys)?", o: ["None", "Basic simulation", "Full physical design flow", "Industrial expert"], a: 2 },
+                { q: "Understand Timing Analysis (Setup/Hold time)?", o: ["No", "Conceptual", "Can calculate constraints", "Expert at STA"], a: 2 },
+                { q: "What is your knowledge of Computer Architecture?", o: ["Basic", "Intermediate/Pipelines", "Strong foundation", "Expert"], a: 2 },
+                { q: "Knowledge of Analog Circuit design?", o: ["None", "Basic Op-Amps", "Complex analog blocks", "Expert"], a: 2 },
+                { q: "Experience with FPGA prototyping?", o: ["No", "Basic blinky", "Complex system-on-chip", "Expert"], a: 2 },
+                { q: "Understand Low Power Design techniques?", o: ["No", "Theory only", "Implemented in projects", "Expert"], a: 2 },
+                { q: "Know about DFT (Design for Testability)?", o: ["No", "Conceptual", "Basic knowledge", "Advanced implementation"], a: 1 }
+            ],
+            // --- EEE ---
+            'Power Systems Engineer': [
+                { q: "Understand 3-phase circuits and power calculations?", o: ["Basic", "Comfortable", "Strong", "Expert"], a: 2 },
+                { q: "Knowledge of Electrical Machines (Transformers, Motors)?", o: ["Basic", "Intermediate", "Strong/Design", "Expert"], a: 2 },
+                { q: "Familiarity with Power Electronics (Inverters, Converters)?", o: ["None", "Basic topology", "Can design/simulate", "Expert level"], a: 2 },
+                { q: "Experience with Power System Simulation tools (MATLAB, ETAP, PSCAD)?", o: ["None", "Basic MATLAB", "Simulation experience", "Professional proficiency"], a: 2 },
+                { q: "Knowledge of Protection Systems (Relays, Circuit Breakers)?", o: ["No", "Basic idea", "Understand coordination", "Expert"], a: 2 },
+                { q: "Do you understand Smart Grid and Microgrid concepts?", o: ["None", "Heard of it", "Research/Project level", "Expert"], a: 2 },
+                { q: "Knowledge of Control Systems for Power?", o: ["Basic", "Intermediate", "Strong foundation", "Expert"], a: 2 },
+                { q: "Understand Renewable Energy Integration challenges?", o: ["No", "Basic idea", "Project experience", "Expert"], a: 2 },
+                { q: "Familiarity with High Voltage Engineering?", o: ["No", "Basic theory", "Strong understanding", "Expert"], a: 1 },
+                { q: "How well can you read Single Line Diagrams (SLD)?", o: ["No", "Basic", "Very well", "Create professional ones"], a: 2 }
+            ],
+            // --- Mechanical ---
+            'Mechanical Design Engineer': [
+                { q: "How proficient are you in 2D/3D CAD tools (SolidWorks, AutoCAD, CATIA)?", o: ["None", "Basic shapes", "Complex assemblies", "Expert level/Certification"], a: 3 },
+                { q: "Do you understand Engineering Mechanics and Strength of Materials?", o: ["Basic", "Comfortable with stress/strain", "Advanced analysis", "Expert"], a: 2 },
+                { q: "Knowledge of Manufacturing Processes (Casting, Machining, 3D Printing)?", o: ["Theory only", "Practical workshop exp", "Design for Manufacturing", "Expert"], a: 2 },
+                { q: "Can you read and interpret GD&T (Geometric Dimensioning and Tolerancing)?", o: ["No", "Basic symbols", "Comfortable", "Expert level"], a: 2 },
+                { q: "Experience with FEA (Finite Element Analysis) tools (ANSYS, Abaqus)?", o: ["None", "Basics/Static analysis", "Advanced dynamic/thermal", "Expert level"], a: 2 },
+                { q: "Understanding of Material Science and selection?", o: ["Basic", "Intermediate", "Strong foundation", "Expert"], a: 2 },
+                { q: "Knowledge of Kinematics and Dynamics of Machines?", o: ["Theory", "Comfortable with math", "Applied in projects", "Expert"], a: 2 },
+                { q: "Familiarity with Thermodynamics and Fluid Mechanics?", o: ["Basic", "Intermediate", "Strong skills", "Expert"], a: 2 },
+                { q: "Experience with Prototyping and Testing?", o: ["None", "Academic projects", "Industrial experience", "Expert"], a: 2 },
+                { q: "How well do you understand Gear and Bearings selection?", o: ["No", "Basic theory", "Design level", "Expert"], a: 2 }
+            ],
+            'Robotics Engineer': [
+                { q: "Comfortable with Robot Kinematics (Forward/Inverse)?", o: ["No", "Basic math", "Implemented in code", "Expert level"], a: 2 },
+                { q: "Experience with ROS (Robot Operating System)?", o: ["None", "Basic tutorials", "Built robot nodes", "Production level experience"], a: 2 },
+                { q: "Knowledge of sensors (LIDAR, IMU, Encoders)?", o: ["Basic idea", "Interfaced with Arduino", "Advanced fusion/filtering", "Expert"], a: 2 },
+                { q: "Competency in control algorithms (PID, MPC)?", o: ["Theory only", "Implemented PID", "Advanced control design", "Expert"], a: 2 },
+                { q: "How well can you program in Python/C++ for robotics?", o: ["Basic", "Intermediate", "Strong/Object oriented", "Expert level"], a: 2 },
+                { q: "Knowledge of Computer Vision for Robotics?", o: ["None", "OpenCV basics", "SLAM/Navigation", "Expert level"], a: 2 },
+                { q: "Experience with Actuators (Servo, BLDC, Stepper) and Drivers?", o: ["Basic", "Interfaced in projects", "Selection/Design logic", "Expert"], a: 2 },
+                { q: "Understanding of Robot Design and Simulation (Gazebo, Webots)?", o: ["None", "Simple sims", "Complex environments", "Expert"], a: 2 },
+                { q: "Knowledge of path planning algorithms (A*, RRT)?", o: ["No", "Theory", "Implemented modules", "Expert research level"], a: 2 },
+                { q: "Experience in mechanical hardware assembly?", o: ["None", "Hobbyist", "Professional kits", "Custom fabrication"], a: 1 }
+            ],
+            // --- Civil ---
+            'Structural Engineer': [
+                { q: "Understanding of Structural Mechanics (Shear/Moment diagrams)?", o: ["Basic", "Comfortable", "Strong", "Expert level"], a: 3 },
+                { q: "Knowledge of concrete and steel design codes (IS, ACI, Eurocode)?", o: ["Theory", "Basic knowledge", "Applied in projects", "Professional expert"], a: 2 },
+                { q: "Proficiency in analysis tools (STAAD.Pro, SAP2000, ETABS)?", o: ["None", "Basic modeling", "Complete design/detailing", "Expert level"], a: 3 },
+                { q: "Understanding of Geotechnical Engineering and Foundations?", o: ["Basic", "Intermediate", "Strong foundation", "Expert"], a: 2 },
+                { q: "Experience with Site Surveys and Drafting?", o: ["None", "Academic labs", "Field experience", "Expert"], a: 2 },
+                { q: "Knowledge of Construction Materials and Testing?", o: ["Basic", "Intermediate", "Practical experience", "Expert"], a: 2 },
+                { q: "Understand dynamic loads (Earthquake, Wind)?", o: ["No", "Theory only", "Applied in design", "Expert researcher"], a: 2 },
+                { q: "Can you perform manual calculations for standard structures?", o: ["No", "Yes, basically", "Confidently", "Expert level"], a: 2 },
+                { q: "Familiarity with BIM (Building Information Modeling)?", o: ["None", "Basic Revit", "Workflow integration", "Advanced implementation"], a: 1 },
+                { q: "How comfortable are you with Estimating and Costing?", o: ["No", "Basic", "Project experience", "Professional level"], a: 2 }
+            ],
+            // --- General Fallbacks ---
+            'General Tech': [
+                { q: "How often do you write code or use technical software?", o: ["Never", "Rarely", "Weekly", "Daily"], a: 2 },
+                { q: "Have you ever completed a technical project outside your curriculum?", o: ["No", "Started one", "Finished 1-2", "Finished many"], a: 2 },
+                { q: "Rate your proficiency with Office tools (Excel, Word)?", o: ["Basic", "Intermediate", "Advanced/VBA", "Expert"], a: 2 },
+                { q: "How comfortable are you learning new software independently?", o: ["Very difficult", "Take time/tutorials", "Fairly quick", "Master them very fast"], a: 2 },
+                { q: "Have you used any professional tools (AutoCAD, VS Code, MATLAB)?", o: ["None", "One", "Two", "Many"], a: 2 },
+                { q: "What is your comfort level with technical documentation?", o: ["Avoid it", "Read when needed", "Can follow complex docs", "Can write professional docs"], a: 2 },
+                { q: "How familiar are you with online learning platforms (Coursera, Udemy, edX)?", o: ["Never used", "Browsed some", "Taken a few courses", "Certified in many"], a: 2 },
+                { q: "Do you stay updated with industry trends in your field?", o: ["No", "Rarely", "Regularly", "Daily reading"], a: 2 },
+                { q: "Experience with teamwork in technical projects?", o: ["None", "Only academic", "Volunteered in teams", "Lead multiple teams"], a: 2 },
+                { q: "Do you have a professional portfolio (LinkedIn, GitHub, Website)?", o: ["No", "Partially ready", "Complete/Updated", "Highly professional"], a: 2 }
+            ],
+            'General': [
+                { q: "How much time do you spend learning new skills per week?", o: ["0 hrs", "1-3 hrs", "4-7 hrs", "7+ hrs"], a: 1 },
+                { q: "How many technical projects have you built?", o: ["Zero", "1-2", "3-5", "5+"], a: 1 },
+                { q: "Do you follow any tech news or blogs?", o: ["No", "Rarely", "Regularly", "Always"], a: 2 },
+                { q: "Have you ever completed an online course?", o: ["No", "Started some", "Completed 1-2", "Completed many"], a: 2 },
+                { q: "Do you have a LinkedIn profile?", o: ["No", "Yes, but empty", "Yes, updated", "Highly active"], a: 2 },
+                { q: "Rate your problem solving skills:", o: ["Beginner", "Average", "Good", "Excellent"], a: 2 },
+                { q: "How comfortable are you with teamwork?", o: ["Prefer solo", "Okay with it", "Enjoy it", "Natural leader"], a: 2 },
+                { q: "How would you rate your communication skills?", o: ["Needs work", "Developing", "Good", "Excellent"], a: 2 },
+                { q: "Are you interested in participating in Hackathons/Competitions?", o: ["No", "Maybe", "Yes", "Already have!"], a: 2 },
+                { q: "Do you have a clear plan for your career?", o: ["No idea", "Vague idea", "Decent plan", "Fully mapped out"], a: 2 }
+            ]
+        };
+
+        const fallbackGoal = 'General';
+        let userGoal = '';
+        let currentQuestions = [];
+        let userAnswers = [];
+        let currentIndex = 0;
+
+        async function init() {
+            try {
+                const res = await fetch('/api/user/me');
+                if (!res.ok) { window.location.href = '/login.html'; return; }
+                const user = await res.json();
+                userGoal = user.careerGoal || fallbackGoal;
+                document.getElementById('targetGoalText').innerText = userGoal;
+
+                // --- Improved Question Selection Logic ---
+                if (questionBank[userGoal]) {
+                    currentQuestions = questionBank[userGoal];
+                } else if (['CSE', 'ECE', 'EEE', 'Civil', 'Mech'].includes(user.branch)) {
+                    // Fallback to General Tech for any engineering branch
+                    currentQuestions = questionBank['General Tech'];
+                } else {
+                    currentQuestions = questionBank['General'];
+                }
+            } catch (err) { console.error(err); currentQuestions = questionBank['General']; }
+        }
+
+        function startSurvey() {
+            document.getElementById('introView').classList.add('hidden');
+            document.getElementById('questionView').classList.remove('hidden');
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const q = currentQuestions[currentIndex];
+            document.getElementById('questionText').innerText = q.q;
+            document.getElementById('currentStep').innerText = currentIndex + 1;
+            const pct = ((currentIndex + 1) / 10) * 100;
+            document.getElementById('progressText').innerText = pct + '%';
+            document.getElementById('skillProgressBar').style.width = pct + '%';
+
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            q.o.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full p-4 rounded-xl text-left font-medium';
+                if (userAnswers[currentIndex] === idx) btn.classList.add('selected');
+                btn.innerText = opt;
+                btn.onclick = () => selectOption(idx);
+                container.appendChild(btn);
+            });
+
+            document.getElementById('prevBtn').classList.toggle('hidden', currentIndex === 0);
+            document.getElementById('nextBtn').innerText = currentIndex === 9 ? 'Finish' : 'Next';
+            updateNextBtn();
+        }
+
+        function selectOption(idx) {
+            userAnswers[currentIndex] = idx;
+            const p = document.querySelectorAll('.option-btn');
+            p.forEach(b => b.classList.remove('selected'));
+            p[idx].classList.add('selected');
+            updateNextBtn();
+        }
+
+        function updateNextBtn() {
+            document.getElementById('nextBtn').disabled = userAnswers[currentIndex] === undefined;
+        }
+
+        function nextQuestion() {
+            if (currentIndex < 9) {
+                currentIndex++;
+                showQuestion();
+            } else {
+                finishSurvey();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                showQuestion();
+            }
+        }
+
+        async function finishSurvey() {
+            document.getElementById('questionView').classList.add('hidden');
+            document.getElementById('loadingView').classList.remove('hidden');
+
+            let abilityPoints = 0;
+            userAnswers.forEach(ans => {
+                if (ans >= 2) abilityPoints++;
+            });
+
+            let level = 'Beginner';
+            if (abilityPoints >= 8) level = 'Advanced';
+            else if (abilityPoints >= 5) level = 'Intermediate';
+
+            console.log(`[Survey] Final Score: ${abilityPoints}/10, Assigned Level: ${level}`);
+
+            try {
+                const response = await fetch('/api/user/survey', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ score: abilityPoints, skillLevel: level })
+                });
+
+                if (response.ok) {
+                    console.log('[Survey] Results saved successfully. Redirecting...');
+                } else {
+                    const errText = await response.text();
+                    console.error('[Survey] Save failed:', errText);
+                }
+
+                setTimeout(() => { window.location.href = '/dashboard.html'; }, 1500);
+            } catch (err) {
+                console.error('[Survey] Error during finishSurvey:', err);
+                window.location.href = '/dashboard.html';
+            }
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+const mongoose = require('mongoose');
+
+const resumeSchema = new mongoose.Schema({
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    personalDetails: {
+        mobile: String,
+        pinCode: String,
+        city: String,
+        state: String,
+        country: String,
+        address: String,
+        summary: String
+    },
+    education: [{
+        degree: String,
+        college: String,
+        gpa: String,
+        year: String
+    }],
+    experience: [{
+        title: String,
+        company: String,
+        dates: String,
+        location: String,
+        description: String
+    }],
+    skills: String,
+    certifications: [{
+        name: String,
+        platform: String
+    }],
+    createdAt: { type: Date, default: Date.now }
+});
+
+module.exports = mongoose.model('Resume', resumeSchema);

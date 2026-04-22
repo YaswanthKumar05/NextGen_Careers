@@ -1,0 +1,43 @@
+[OK] Gemini API key found and configured!
+[OK] Database initialized: career_genius.db
+[OK] SQLite Database enabled and initialized
+[OK] Loaded comprehensive knowledge base
+============================================================
+AI CAREER ASSISTANT STARTING...
+============================================================
+Database: [OK] Connected
+Knowledge Base: [OK] Loaded
+Available Degrees: 2
+============================================================
+Server running at: http://localhost:5000
+API Base URL: http://localhost:5000/api
+============================================================
+ * Serving Flask app 'index'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.29.50:5000
+Press CTRL+C to quit
+ * Restarting with stat
+[OK] Gemini API key found and configured!
+ * Debugger is active!
+ * Debugger PIN: 130-998-132
+ * Detected change in 'C:\\Users\\saisr\\Documents\\GitHub\\NextGen_Careers\\api\\python\\index.py', reloading
+[OK] Database initialized: career_genius.db
+[OK] SQLite Database enabled and initialized
+[OK] Loaded comprehensive knowledge base
+============================================================
+AI CAREER ASSISTANT STARTING...
+============================================================
+Database: [OK] Connected
+Knowledge Base: [OK] Loaded
+Available Degrees: 2
+============================================================
+Server running at: http://localhost:5000
+API Base URL: http://localhost:5000/api
+============================================================
+ * Restarting with stat
+[OK] Gemini API key found and configured!
+ * Debugger is active!
+ * Debugger PIN: 130-998-132

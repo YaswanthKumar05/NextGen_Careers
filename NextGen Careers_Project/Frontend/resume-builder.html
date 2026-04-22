@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - NextGen Careers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-main: #0f172a;
+            --bg-sidebar: #1e293b;
+            --bg-input: #334155;
+            --border-color: #475569;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .builder-layout {
+            display: grid;
+            grid-template-columns: 350px 1fr 400px;
+            height: 100vh;
+        }
+
+        /* Nav Sidebar */
+        .nav-sidebar {
+            background-color: var(--bg-main);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            width: 80px;
+            align-items: center;
+            padding: 20px 0;
+            gap: 20px;
+        }
+
+        .nav-icon-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dim);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-icon-btn:hover,
+        .nav-icon-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Editing Panel */
+        .edit-panel {
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .edit-section {
+            margin-bottom: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-dim);
+            margin-bottom: 6px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: var(--text-main);
+            font-size: 0.9375rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .dynamic-item {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            position: relative;
+            border: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .dynamic-item:hover {
+            border-color: var(--border-color);
+        }
+
+        .remove-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            color: #ef4444;
+            opacity: 0.6;
+            cursor: pointer;
+        }
+
+        .remove-btn:hover {
+            opacity: 1;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            color: var(--text-dim);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .add-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: rgba(99, 102, 241, 0.05);
+        }
+
+        /* Preview Panel */
+        .preview-panel {
+            background-color: #f1f5f9;
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .resume-page {
+            width: 210mm;
+            min-height: 297mm;
+            background-color: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            color: #1e293b;
+            padding: 20mm;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+        }
+
+        /* Template Controls */
+        .preview-controls {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            gap: 12px;
+            z-index: 50;
+        }
+
+        .control-btn {
+            padding: 12px 20px;
+            border-radius: 40px;
+            background-color: var(--bg-sidebar);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+        }
+
+        /* Real Resume Styling */
+        .res-header {
+            border-bottom: 2px solid #334155;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .res-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28pt;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+
+        .res-contact {
+            font-size: 10pt;
+            color: #475569;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .res-section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 14pt;
+            font-weight: 700;
+            color: #6366f1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            margin-top: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .res-item {
+            margin-bottom: 12px;
+        }
+
+        .res-item-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 11pt;
+            color: #1e293b;
+        }
+
+        .res-item-sub {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10pt;
+            color: #64748b;
+            margin-bottom: 4px;
+            font-style: italic;
+        }
+
+        .res-item-desc {
+            font-size: 10pt;
+            line-height: 1.5;
+            color: #334155;
+            white-space: pre-line;
+        }
+
+        .res-skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .res-skill-tag {
+            background-color: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 9pt;
+            font-weight: 600;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-dim);
+        }
+
+        @media print {
+
+            .nav-sidebar,
+            .edit-panel,
+            .preview-controls,
+            .preview-panel {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+                height: auto;
+                overflow: visible;
+            }
+
+            .preview-panel {
+                padding: 0;
+                display: block !important;
+            }
+
+            .resume-page {
+                box-shadow: none;
+                border: none;
+                margin: 0;
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="flex h-screen">
+        <!-- Navigation Bar -->
+        <div class="nav-sidebar">
+            <div class="mb-8">
+                <span class="text-3xl">🎓</span>
+            </div>
+            <div class="nav-icon-btn active" title="Content" onclick="showSubPanel('content')">
+                <i class="fas fa-file-lines text-xl"></i>
+            </div>
+            <div class="nav-icon-btn" title="Appearance" onclick="showSubPanel('style')">
+                <i class="fas fa-palette text-xl"></i>
+            </div>
+            <div class="nav-icon-btn" title="Settings" onclick="showSubPanel('settings')">
+                <i class="fas fa-cog text-xl"></i>
+            </div>
+            <div class="mt-auto nav-icon-btn" title="Back to Dashboard"
+                onclick="window.location.href='/dashboard.html'">
+                <i class="fas fa-arrow-left text-xl"></i>
+            </div>
+        </div>
+
+        <div class="builder-layout flex-1">
+            <!-- Inner Sidebar for Editing Section Icons -->
+            <div class="bg-[#0f172a] border-r border-slate-800 w-[70px] flex flex-col items-center py-6 gap-6">
+                <button onclick="scrollToSection('sec-basics')" class="text-slate-400 hover:text-white transition"><i
+                        class="fas fa-user text-lg"></i></button>
+                <button onclick="scrollToSection('sec-summary')" class="text-slate-400 hover:text-white transition"><i
+                        class="fas fa-align-left text-lg"></i></button>
+                <button onclick="scrollToSection('sec-experience')"
+                    class="text-slate-400 hover:text-white transition"><i class="fas fa-briefcase text-lg"></i></button>
+                <button onclick="scrollToSection('sec-education')" class="text-slate-400 hover:text-white transition"><i
+                        class="fas fa-graduation-cap text-lg"></i></button>
+                <button onclick="scrollToSection('sec-skills')" class="text-slate-400 hover:text-white transition"><i
+                        class="fas fa-bolt text-lg"></i></button>
+                <button onclick="scrollToSection('sec-certs')" class="text-slate-400 hover:text-white transition"><i
+                        class="fas fa-certificate text-lg"></i></button>
+            </div>
+
+            <!-- Appearance Panel (Hidden by default) -->
+            <div class="edit-panel hidden" id="stylePanel">
+                <div class="mb-8">
+                    <h1 class="text-2xl font-bold font-['Outfit']">Appearance</h1>
+                    <p class="text-slate-400 text-sm">Customize the look of your resume</p>
+                </div>
+
+                <section class="edit-section">
+                    <h2 class="section-title text-indigo-400 mb-4">Color Theme</h2>
+                    <div class="grid grid-cols-5 gap-3">
+                        <button onclick="changeTheme('#6366f1')"
+                            class="w-10 h-10 rounded-full bg-[#6366f1] border-2 border-white/20"></button>
+                        <button onclick="changeTheme('#10b981')"
+                            class="w-10 h-10 rounded-full bg-[#10b981] border-2 border-white/20"></button>
+                        <button onclick="changeTheme('#f59e0b')"
+                            class="w-10 h-10 rounded-full bg-[#f59e0b] border-2 border-white/20"></button>
+                        <button onclick="changeTheme('#ef4444')"
+                            class="w-10 h-10 rounded-full bg-[#ef4444] border-2 border-white/20"></button>
+                        <button onclick="changeTheme('#000000')"
+                            class="w-10 h-10 rounded-full bg-[#000000] border-2 border-white/20"></button>
+                    </div>
+                </section>
+
+                <section class="edit-section">
+                    <h2 class="section-title text-indigo-400 mb-4">Typography</h2>
+                    <div class="input-group">
+                        <label>Main Font Family</label>
+                        <select id="in-font" onchange="changeFont(this.value)">
+                            <option value="'Inter', sans-serif">Modern (Inter)</option>
+                            <option value="'Outfit', sans-serif">Round (Outfit)</option>
+                            <option value="'Merriweather', serif">Classic (Serif)</option>
+                            <option value="'Roboto', sans-serif">Clean (Roboto)</option>
+                        </select>
+                    </div>
+                </section>
+            </div>
+            <div class="edit-panel" id="editPanel">
+                <div class="mb-8">
+                    <h1 class="text-2xl font-bold font-['Outfit']">Untitled Resume</h1>
+                    <p class="text-slate-400 text-sm">Last saved: Just now</p>
+                </div>
+
+                <!-- Basics Section -->
+                <section class="edit-section" id="sec-basics">
+                    <div class="section-header">
+                        <h2 class="section-title text-indigo-400">Basics</h2>
+                        <i class="fas fa-user-circle text-slate-500"></i>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="input-group">
+                                <label>Full Name</label>
+                                <input type="text" id="in-name" oninput="updatePreview()" placeholder="Alex Johnson">
+                            </div>
+                            <div class="input-group">
+                                <label>Headline</label>
+                                <input type="text" id="in-headline" oninput="updatePreview()"
+                                    placeholder="Full Stack Developer">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="input-group">
+                                <label>Email</label>
+                                <input type="email" id="in-email" oninput="updatePreview()"
+                                    placeholder="alex@example.com">
+                            </div>
+                            <div class="input-group">
+                                <label>Phone</label>
+                                <input type="text" id="in-phone" oninput="updatePreview()" placeholder="+91 9876543210">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="input-group">
+                                <label>Website (LinkedIn/Portfolio)</label>
+                                <input type="text" id="in-website" oninput="updatePreview()"
+                                    placeholder="linkedin.com/in/alex">
+                            </div>
+                            <div class="input-group">
+                                <label>Location</label>
+                                <input type="text" id="in-location" oninput="updatePreview()"
+                                    placeholder="Bangalore, India">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Summary Section -->
+                <section class="edit-section" id="sec-summary">
+                    <div class="section-header">
+                        <h2 class="section-title text-indigo-400">Professional Summary</h2>
+                        <i class="fas fa-align-left text-slate-500"></i>
+                    </div>
+                    <div class="input-group">
+                        <label>Brief overview of your career and goals</label>
+                        <textarea id="in-summary" rows="4" oninput="updatePreview()"
+                            placeholder="Highly motivated software engineer with 2+ years of experience..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Experience Section -->
+                <section class="edit-section" id="sec-experience">
+                    <div class="section-header">
+                        <h2 class="section-title text-indigo-400">Work Experience</h2>
+                        <i class="fas fa-briefcase text-slate-500"></i>
+                    </div>
+                    <div id="experience-list">
+                        <!-- Dynamic items here -->
+                    </div>
+                    <button class="add-btn" onclick="addExperience()">
+                        <i class="fas fa-plus"></i> Add Experience
+                    </button>
+                </section>
+
+                <!-- Education Section -->
+                <section class="edit-section" id="sec-education">
+                    <div class="section-header">
+                        <h2 class="section-title text-indigo-400">Education</h2>
+                        <i class="fas fa-graduation-cap text-slate-500"></i>
+                    </div>
+                    <div id="education-list">
+                        <!-- Dynamic items here -->
+                    </div>
+                    <button class="add-btn" onclick="addEducation()">
+                        <i class="fas fa-plus"></i> Add Education
+                    </button>
+                </section>
+
+                <!-- Skills Section -->
+                <section class="edit-section" id="sec-skills">
+                    <div class="section-header">
+                        <h2 class="section-title text-indigo-400">Skills</h2>
+                        <i class="fas fa-bolt text-slate-500"></i>
+                    </div>
+                    <div class="input-group">
+                        <label>Technical Skills (comma separated)</label>
+                        <textarea id="in-skills" rows="3" oninput="updatePreview()"
+                            placeholder="JavaScript, React, Node.js, Python, MongoDB"></textarea>
+                    </div>
+                </section>
+
+                <!-- Certifications Section -->
+                <section class="edit-section" id="sec-certs">
+                    <div class="section-header">
+                        <h2 class="section-title text-indigo-400">Certifications</h2>
+                        <i class="fas fa-certificate text-slate-500"></i>
+                    </div>
+                    <div id="certifications-list">
+                        <!-- Dynamic items here -->
+                    </div>
+                    <button class="add-btn" onclick="addCertification()">
+                        <i class="fas fa-plus"></i> Add Certification
+                    </button>
+                </section>
+
+                <div class="h-20"></div> <!-- Bottom spacing -->
+            </div>
+
+            <!-- Real-time Preview Panel -->
+            <div class="preview-panel">
+                <div class="resume-page" id="res-page">
+                    <!-- Dynamic Resume Content -->
+                    <div class="res-header">
+                        <div class="res-name" id="p-name">Your Name</div>
+                        <div id="p-headline" class="text-indigo-600 font-semibold mb-2">Your Profession</div>
+                        <div class="res-contact" id="p-contact">
+                            <!-- Contact details -->
+                        </div>
+                    </div>
+
+                    <div id="p-summary-container">
+                        <div class="res-section-title">Summary</div>
+                        <div class="res-item-desc" id="p-summary"></div>
+                    </div>
+
+                    <div id="p-experience-container">
+                        <div class="res-section-title">Experience</div>
+                        <div id="p-experience-list"></div>
+                    </div>
+
+                    <div id="p-education-container">
+                        <div class="res-section-title">Education</div>
+                        <div id="p-education-list"></div>
+                    </div>
+
+                    <div id="p-skills-container">
+                        <div class="res-section-title">Skills</div>
+                        <div class="res-skills-list" id="p-skills"></div>
+                    </div>
+
+                    <div id="p-certs-container">
+                        <div class="res-section-title">Certifications</div>
+                        <div id="p-certs-list"></div>
+                    </div>
+                </div>
+
+                <div class="preview-controls">
+                    <div class="control-btn" onclick="saveResume()">
+                        <i class="fas fa-save"></i> Save Data
+                    </div>
+                    <div class="control-btn btn-primary" onclick="window.print()">
+                        <i class="fas fa-download"></i> Export PDF
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Structures
+        let resumeData = {
+            basics: { name: '', headline: '', email: '', phone: '', website: '', location: '', summary: '' },
+            experience: [],
+            education: [],
+            skills: '',
+            certifications: []
+        };
+
+        // Initialize from server/localStorage
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch('/api/user/me')
+                .then(res => res.json())
+                .then(user => {
+                    if (user.fullName) {
+                        document.getElementById('in-name').value = user.fullName;
+                        if (user.careerGoal) document.getElementById('in-headline').value = user.careerGoal;
+                        if (user.email) document.getElementById('in-email').value = user.email;
+                        updatePreview();
+                    }
+                })
+                .catch(err => console.log('Not logged in'));
+
+            // Set up some default items
+            addExperience();
+            addEducation();
+            updatePreview();
+        });
+
+        function showSubPanel(panel) {
+            document.querySelectorAll('.edit-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.nav-icon-btn').forEach(b => b.classList.remove('active'));
+
+            if (panel === 'content') {
+                document.getElementById('editPanel').classList.remove('hidden');
+                document.querySelector('[title="Content"]').classList.add('active');
+            } else if (panel === 'style') {
+                document.getElementById('stylePanel').classList.remove('hidden');
+                document.querySelector('[title="Appearance"]').classList.add('active');
+            }
+        }
+
+        function changeTheme(color) {
+            document.documentElement.style.setProperty('--primary', color);
+            let styleTag = document.getElementById('dynamic-theme-style');
+            if (!styleTag) {
+                styleTag = document.createElement('style');
+                styleTag.id = 'dynamic-theme-style';
+                document.head.appendChild(styleTag);
+            }
+            styleTag.innerHTML = `.res-section-title { color: ${color} !important; border-bottom: 2px solid ${color}22 !important; } #p-headline { color: ${color} !important; }`;
+            updatePreview();
+        }
+
+        function changeFont(font) {
+            document.getElementById('res-page').style.fontFamily = font;
+        }
+
+        function scrollToSection(id) {
+            showSubPanel('content');
+            setTimeout(() => {
+                document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+            }, 100);
+        }
+
+        // Dynamic Field Handlers
+        function addExperience() {
+            const id = Date.now();
+            const html = `
+                <div class="dynamic-item" id="exp-${id}">
+                    <span class="remove-btn" onclick="removeItem('exp-${id}', 'experience')">✕</span>
+                    <div class="input-group">
+                        <label>Company</label>
+                        <input type="text" class="exp-company" oninput="updatePreview()" placeholder="Google">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label>Role</label>
+                            <input type="text" class="exp-role" oninput="updatePreview()" placeholder="Software Intern">
+                        </div>
+                        <div class="input-group">
+                            <label>Dates</label>
+                            <input type="text" class="exp-dates" oninput="updatePreview()" placeholder="Jan 2023 - Present">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Description</label>
+                        <textarea class="exp-desc" rows="3" oninput="updatePreview()" placeholder="• Developed features..."></textarea>
+                    </div>
+                </div>
+            `;
+            document.getElementById('experience-list').insertAdjacentHTML('beforeend', html);
+            updatePreview();
+        }
+
+        function addEducation() {
+            const id = Date.now();
+            const html = `
+                <div class="dynamic-item" id="edu-${id}">
+                    <span class="remove-btn" onclick="removeItem('edu-${id}', 'education')">✕</span>
+                    <div class="input-group">
+                        <label>School/University</label>
+                        <input type="text" class="edu-school" oninput="updatePreview()" placeholder="Stanford University">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label>Degree</label>
+                            <input type="text" class="edu-degree" oninput="updatePreview()" placeholder="B.S. Computer Science">
+                        </div>
+                        <div class="input-group">
+                            <label>Year</label>
+                            <input type="text" class="edu-year" oninput="updatePreview()" placeholder="2024">
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('education-list').insertAdjacentHTML('beforeend', html);
+            updatePreview();
+        }
+
+        function addCertification() {
+            const id = Date.now();
+            const html = `
+                <div class="dynamic-item" id="cert-${id}">
+                    <span class="remove-btn" onclick="removeItem('cert-${id}', 'certifications')">✕</span>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="input-group">
+                            <label>Certificate Name</label>
+                            <input type="text" class="cert-name" oninput="updatePreview()" placeholder="AWS Cloud Practitioner">
+                        </div>
+                        <div class="input-group">
+                            <label>Issuer / URL</label>
+                            <input type="text" class="cert-issuer" oninput="updatePreview()" placeholder="Amazon Web Services">
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('certifications-list').insertAdjacentHTML('beforeend', html);
+            updatePreview();
+        }
+
+        function removeItem(id, type) {
+            document.getElementById(id).remove();
+            updatePreview();
+        }
+
+        // Real-time Engine
+        function updatePreview() {
+            // Basics
+            const name = document.getElementById('in-name').value || 'Your Name';
+            const headline = document.getElementById('in-headline').value || 'Professional Headline';
+            const email = document.getElementById('in-email').value;
+            const phone = document.getElementById('in-phone').value;
+            const website = document.getElementById('in-website').value;
+            const loc = document.getElementById('in-location').value;
+            const summary = document.getElementById('in-summary').value;
+            const skills = document.getElementById('in-skills').value;
+
+            document.getElementById('p-name').innerText = name;
+            document.getElementById('p-headline').innerText = headline;
+            document.getElementById('p-summary').innerText = summary;
+            document.getElementById('p-summary-container').style.display = summary ? 'block' : 'none';
+
+            // Contact string
+            let contactHtml = '';
+            if (email) contactHtml += `<span><i class="fas fa-envelope"></i> ${email}</span>`;
+            if (phone) contactHtml += `<span><i class="fas fa-phone"></i> ${phone}</span>`;
+            if (website) contactHtml += `<span><i class="fas fa-globe"></i> ${website}</span>`;
+            if (loc) contactHtml += `<span><i class="fas fa-location-dot"></i> ${loc}</span>`;
+            document.getElementById('p-contact').innerHTML = contactHtml;
+
+            // Experience
+            let expHtml = '';
+            const expItems = document.querySelectorAll('#experience-list .dynamic-item');
+            expItems.forEach(item => {
+                const company = item.querySelector('.exp-company').value;
+                const role = item.querySelector('.exp-role').value;
+                const dates = item.querySelector('.exp-dates').value;
+                const desc = item.querySelector('.exp-desc').value;
+                if (company || role) {
+                    expHtml += `
+                        <div class="res-item">
+                            <div class="res-item-header"><span>${role || 'Role'}</span><span>${dates}</span></div>
+                            <div class="res-item-sub"><span>${company || 'Company'}</span></div>
+                            <div class="res-item-desc">${desc}</div>
+                        </div>
+                    `;
+                }
+            });
+            document.getElementById('p-experience-list').innerHTML = expHtml;
+            document.getElementById('p-experience-container').style.display = expHtml ? 'block' : 'none';
+
+            // Education
+            let eduHtml = '';
+            const eduItems = document.querySelectorAll('#education-list .dynamic-item');
+            eduItems.forEach(item => {
+                const school = item.querySelector('.edu-school').value;
+                const degree = item.querySelector('.edu-degree').value;
+                const year = item.querySelector('.edu-year').value;
+                if (school || degree) {
+                    eduHtml += `
+                        <div class="res-item">
+                            <div class="res-item-header"><span>${school || 'University'}</span><span>${year}</span></div>
+                            <div class="res-item-sub"><span>${degree || 'Degree'}</span></div>
+                        </div>
+                    `;
+                }
+            });
+            document.getElementById('p-education-list').innerHTML = eduHtml;
+            document.getElementById('p-education-container').style.display = eduHtml ? 'block' : 'none';
+
+            // Skills
+            let skillsHtml = '';
+            if (skills) {
+                skills.split(',').forEach(s => {
+                    if (s.trim()) skillsHtml += `<span class="res-skill-tag">${s.trim()}</span>`;
+                });
+            }
+            document.getElementById('p-skills').innerHTML = skillsHtml;
+            document.getElementById('p-skills-container').style.display = skillsHtml ? 'block' : 'none';
+
+            // Certs
+            let certsHtml = '';
+            const certItems = document.querySelectorAll('#certifications-list .dynamic-item');
+            certItems.forEach(item => {
+                const name = item.querySelector('.cert-name').value;
+                const issuer = item.querySelector('.cert-issuer').value;
+                if (name) {
+                    certsHtml += `<div class="res-item text-[10pt]"><span class="font-bold">${name}</span> — ${issuer}</div>`;
+                }
+            });
+            document.getElementById('p-certs-list').innerHTML = certsHtml;
+            document.getElementById('p-certs-container').style.display = certsHtml ? 'block' : 'none';
+        }
+
+        async function saveResume() {
+            // Collect all data
+            const expData = [];
+            document.querySelectorAll('#experience-list .dynamic-item').forEach(item => {
+                expData.push({
+                    title: item.querySelector('.exp-role').value,
+                    company: item.querySelector('.exp-company').value,
+                    dates: item.querySelector('.exp-dates').value,
+                    description: item.querySelector('.exp-desc').value
+                });
+            });
+
+            const eduData = [];
+            document.querySelectorAll('#education-list .dynamic-item').forEach(item => {
+                eduData.push({
+                    degree: item.querySelector('.edu-degree').value,
+                    college: item.querySelector('.edu-school').value,
+                    year: item.querySelector('.edu-year').value
+                });
+            });
+
+            const certData = [];
+            document.querySelectorAll('#certifications-list .dynamic-item').forEach(item => {
+                certData.push({
+                    name: item.querySelector('.cert-name').value,
+                    platform: item.querySelector('.cert-issuer').value
+                });
+            });
+
+            const payload = {
+                mobile: document.getElementById('in-phone').value,
+                summary: document.getElementById('in-summary').value,
+                address: document.getElementById('in-location').value,
+                education_degree: eduData.map(e => e.degree),
+                education_college: eduData.map(e => e.college),
+                education_year: eduData.map(e => e.year),
+                education_gpa: eduData.map(e => 'N/A'),
+                exp_title: expData.map(e => e.title),
+                exp_company: expData.map(e => e.company),
+                exp_dates: expData.map(e => e.dates),
+                exp_description: expData.map(e => e.description),
+                skills: document.getElementById('in-skills').value,
+                cert_name: certData.map(c => c.name),
+                cert_platform: certData.map(c => c.platform)
+            };
+
+            try {
+                const res = await fetch('/api/resume/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) alert('Resume data saved successfully!');
+            } catch (err) {
+                console.error(err);
+                alert('Error saving resume.');
+            }
+        }
+    </script>
+</body>
+
+</html>

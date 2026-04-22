@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - NextGen Careers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Base Dark Theme Setup */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #e5e7eb;
+        }
+
+        /* EXACT THEME APPLIED TO EVERY PAGE */
+        .themed-background {
+            background-color: #0d1117;
+            background-image:
+                radial-gradient(at 90% 10%, rgba(30, 64, 175, 0.15) 0%, transparent 60%),
+                radial-gradient(at 10% 100%, rgba(59, 7, 100, 0.25) 0%, transparent 50%);
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Form container and input styling */
+        .profile-container {
+            max-width: 900px;
+            background-color: #111827;
+            border-color: #374151;
+        }
+
+        .data-label {
+            font-weight: 500;
+            color: #9ca3af;
+        }
+
+        .data-value {
+            font-weight: 600;
+            color: #e5e7eb;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+    </style>
+</head>
+
+<body class="py-10 themed-background">
+
+    <div class="profile-container mx-auto p-8 md:p-12 rounded-xl shadow-2xl border">
+
+        <div class="flex justify-between items-center border-b border-gray-700 pb-4 mb-6">
+            <h1 class="text-3xl font-bold text-indigo-400">My Profile</h1>
+            <a href="./sd.html"
+                class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-lg transition duration-150 shadow-md">
+                Edit Profile
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <div class="lg:col-span-1 flex flex-col items-center border-r lg:border-r border-gray-700 lg:pr-8">
+
+                <div class="relative mb-6">
+                    <!-- Default Profile Icon (WhatsApp Style) -->
+                    <div
+                        class="w-32 h-32 rounded-full border-4 border-indigo-500 shadow-lg overflow-hidden bg-gray-800 flex items-center justify-center">
+                        <svg class="w-20 h-20 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <h2 id="display-fullname" class="text-xl font-extrabold text-gray-100 text-center">User Name</h2>
+                <p id="display-email" class="text-sm text-gray-400 mb-6 text-center">user@example.com</p>
+
+                <div class="text-center space-y-2">
+                    <span id="display-year"
+                        class="bg-indigo-900/50 text-indigo-300 text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                        Year
+                    </span>
+                    <span id="display-branch"
+                        class="bg-green-900/50 text-green-300 text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                        Branch
+                    </span>
+                </div>
+            </div>
+
+            <div class="lg:col-span-2 space-y-8">
+
+                <div class="border-b border-gray-700 pb-4">
+                    <h3 class="text-lg font-bold text-gray-300 mb-4">Personal & Contact Details</h3>
+                    <div class="data-grid">
+
+                        <div id="block-fullname-grid">
+                            <p class="data-label">Full Name</p>
+                            <p id="display-fullname-grid" class="data-value">-</p>
+                        </div>
+
+                        <div id="block-dob">
+                            <p class="data-label">Date of Birth</p>
+                            <p id="display-dob" class="data-value">-</p>
+                        </div>
+
+                        <div id="block-gender">
+                            <p class="data-label">Gender</p>
+                            <p id="display-gender" class="data-value">-</p>
+                        </div>
+
+                        <div id="block-mobile">
+                            <p class="data-label">Mobile Number</p>
+                            <p id="display-mobile" class="data-value">-</p>
+                        </div>
+
+                        <div id="block-profession">
+                            <p class="data-label">Profession</p>
+                            <p class="data-value">Student</p>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div>
+                    <h3 class="text-lg font-bold text-gray-300 mb-4">Academic & Career Path</h3>
+                    <div class="data-grid">
+
+                        <div id="block-college">
+                            <p class="data-label">College / University Name</p>
+                            <p id="display-college" class="data-value">-</p>
+                        </div>
+
+                        <div id="block-degree-study">
+                            <p class="data-label">Degree of Study</p>
+                            <p id="display-degree-study" class="data-value">-</p>
+                        </div>
+
+                        <div id="block-branch-path">
+                            <p class="data-label">Branch / Specialization</p>
+                            <p id="display-branch-path" class="data-value">-</p>
+                        </div>
+
+                        <div id="block-gradyear">
+                            <p class="data-label">Expected Graduation Year</p>
+                            <p id="display-gradyear" class="data-value">-</p>
+                        </div>
+
+                        <div id="block-gpa">
+                            <p class="data-label">Current GPA / CGPA (Percentage)</p>
+                            <p id="display-gpa" class="data-value">-</p>
+                        </div>
+
+                        <div id="block-languages">
+                            <p class="data-label">Programming Languages</p>
+                            <p id="display-languages" class="data-value">-</p>
+                        </div>
+
+                        <div id="block-techskills">
+                            <p class="data-label">Technical Skills</p>
+                            <p id="display-techskills" class="data-value">-</p>
+                        </div>
+
+                        <div id="block-frameworks">
+                            <p class="data-label">Frameworks & Libraries</p>
+                            <p id="display-frameworks" class="data-value">-</p>
+                        </div>
+
+                        <div id="block-databases">
+                            <p class="data-label">Databases & Tools</p>
+                            <p id="display-databases" class="data-value">-</p>
+                        </div>
+
+                        <div id="block-certs">
+                            <p class="data-label">Certifications & Courses</p>
+                            <p id="display-certs" class="data-value">-</p>
+                        </div>
+
+                    </div>
+
+                    <div id="block-goal" class="border-t border-gray-700 pt-4 mt-6">
+                        <p class="text-md font-extrabold text-indigo-400">Primary Area of Interest</p>
+                        <div class="flex items-center mt-1">
+                            <span id="display-goal" class="data-value text-xl mr-3">Goal</span>
+                            <a href="#chatbot" class="text-sm text-blue-400 hover:text-blue-300 font-medium">
+                                (View Personalized Roadmap)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-gray-700 text-center">
+            <a href="./student-details.html" class="text-sm font-medium text-gray-500 hover:text-indigo-400">
+                Update or complete remaining student details
+            </a>
+        </div>
+    </div>
+    </div>
+
+    <script>
+        fetch('/api/user/me')
+            .then(res => {
+                if (res.ok) return res.json();
+                throw new Error('Not logged in');
+            })
+            .then(data => {
+                // Populate User Data (From Signup)
+                if (data.fullName) {
+                    document.getElementById('display-fullname').textContent = data.fullName;
+                    const nameGrid = document.getElementById('display-fullname-grid');
+                    if (nameGrid) nameGrid.textContent = data.fullName;
+                }
+                if (data.email) document.getElementById('display-email').textContent = data.email;
+                if (data.branch) document.getElementById('display-branch').textContent = data.branch;
+                if (data.careerGoal) document.getElementById('display-goal').textContent = `📈 ${data.careerGoal}`;
+
+                if (data.academicYear) {
+                    const yearMap = { '1': '1st Year', '2': '2nd Year', '3': '3rd Year', '4': 'Final Year', '5': 'Graduate' };
+                    document.getElementById('display-year').textContent = yearMap[data.academicYear] || data.academicYear;
+                }
+
+                // Populate Student Profile Data (If available)
+                // Ensure all Academic Blocks are visible by default
+                const setVisibleText = (elementId, value) => {
+                    const el = document.getElementById(elementId);
+                    // If value exists, use it. If not, keep default hyphen or set to hyphen if empty string.
+                    if (el) {
+                        el.textContent = (value && value.trim() !== '') ? value : '-';
+                    }
+                };
+
+                // No longer toggling/hiding blocks. All blocks defined in HTML will remain visible.
+                // We just populate them.
+
+                // Always ensure Personal Details are visible (just update text if data exists)
+                // (setVisibleText is already defined above)
+
+                if (data.profileDetails) {
+                    const p = data.profileDetails;
+
+                    if (p.dob) {
+                        const d = new Date(p.dob).toLocaleDateString();
+                        setVisibleText('display-dob', d);
+
+                        // Age logic removed from UI
+                    }
+
+                    setVisibleText('display-gender', p.gender);
+                    setVisibleText('display-mobile', p.mobile);
+
+                    // Academic/Extra Fields (Always visible, just populate)
+                    setVisibleText('display-degree', p.degree);
+                    setVisibleText('display-college', p.college);
+                    setVisibleText('display-branch-path', p.branch);
+                    setVisibleText('display-gradyear', p.graduationYear);
+                    setVisibleText('display-gpa', p.gpa);
+                    setVisibleText('display-degree-study', p.degree);
+
+                    setVisibleText('display-languages', p.programmingLanguages);
+                    setVisibleText('display-techskills', p.technicalSkills);
+
+                    setVisibleText('display-frameworks', p.frameworks);
+                    setVisibleText('display-databases', p.databases);
+                    setVisibleText('display-certs', p.certifications);
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                // window.location.href = '/login.html';
+            });
+    </script>
+</body>
+
+</html>

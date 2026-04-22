@@ -1,0 +1,24 @@
+FAIL tests/models.test.js
+  Database Models Validation
+    User Model
+      ΓêÜ should require a fullName, email, and password (41 ms)
+      ├ù should save a valid user successfully (6 ms)
+    Admin Model
+      ΓêÜ should default role to admin (8 ms)
+    Resume Model
+      ΓêÜ should require a userId reference (3 ms)
+      ΓêÜ should structure arrays correctly and default download count to 0 (7 ms)
+
+  ΓùÅ Database Models Validation ΓÇ║ User Model ΓÇ║ should save a valid user successfully
+
+    ValidationError: User validation failed: careerGoal: Path `careerGoal` is required.
+
+      at model.Document.invalidate (../node_modules/mongoose/lib/document.js:3381:32)
+      at ../node_modules/mongoose/lib/document.js:3142:17
+      at ../node_modules/mongoose/lib/schemaType.js:1446:9
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        0.834 s, estimated 54 s
+Ran all test suites matching tests/models.test.js.

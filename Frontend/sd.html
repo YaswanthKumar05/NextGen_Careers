@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details - NextGen Careers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Base Dark Theme Setup */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117;
+            color: #e5e7eb;
+        }
+
+        /* EXACT THEME APPLIED TO EVERY PAGE */
+        .themed-background {
+            background-color: #0d1117;
+            background-image:
+                radial-gradient(at 90% 10%, rgba(30, 64, 175, 0.15) 0%, transparent 60%),
+                radial-gradient(at 10% 100%, rgba(59, 7, 100, 0.25) 0%, transparent 50%);
+            background-repeat: no-repeat;
+            background-size: cover;
+            min-height: 100vh;
+        }
+
+        /* Form container and input styling */
+        .form-container {
+            max-width: 900px;
+            background-color: #111827;
+            border-color: #374151;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            background-color: #374151;
+            border-color: #4b5563;
+            color: #e5e7eb;
+            transition: all 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 1px #6366f1;
+        }
+    </style>
+</head>
+
+<body class="py-10 themed-background">
+
+    <div class="form-container mx-auto p-8 md:p-12 rounded-xl shadow-2xl border">
+
+        <div class="flex justify-between items-center border-b border-gray-700 pb-4 mb-6">
+            <h1 class="text-3xl font-bold text-indigo-400">Complete Your Student Profile</h1>
+        </div>
+
+        <form id="studentDetailsForm" action="/api/profile/save" method="POST" class="space-y-8">
+
+            <section>
+                <h2 class="text-xl font-bold text-gray-200 mb-4 border-b border-gray-700 pb-2">Contact & Personal Data
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                    <div class="md:col-span-3 lg:col-span-2">
+                        <label for="fullName" class="block text-sm font-medium text-gray-300">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required placeholder="Yoshitha"
+                            class="mt-1 w-full px-4 py-2 border rounded-lg">
+                    </div>
+
+                    <div class="md:col-span-3 lg:col-span-1">
+                        <label for="email" class="block text-sm font-medium text-gray-300">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="yoshitha@college.edu"
+                            class="mt-1 w-full px-4 py-2 border rounded-lg">
+                    </div>
+
+                    <div>
+                        <label for="dob" class="block text-sm font-medium text-gray-300">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" required class="mt-1 w-full px-4 py-2 border rounded-lg">
+                    </div>
+
+                    <div>
+                        <label for="gender" class="block text-sm font-medium text-gray-300">Gender</label>
+                        <select id="gender" name="gender" required class="mt-1 w-full px-4 py-2 border rounded-lg">
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="mobile" class="block text-sm font-medium text-gray-300">Mobile Number</label>
+                        <input type="tel" id="mobile" name="mobile" required placeholder="+91 98765 43210"
+                            class="mt-1 w-full px-4 py-2 border rounded-lg">
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-xl font-bold text-gray-200 mb-4 border-b border-gray-700 pb-2">Academic History</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <div>
+                        <label for="college" class="block text-sm font-medium text-gray-300">College / University
+                            Name</label>
+                        <input type="text" id="college" name="college" required placeholder="NSRIT, GMRIT, etc."
+                            class="mt-1 w-full px-4 py-2 border rounded-lg">
+                    </div>
+
+                    <div>
+                        <label for="degree" class="block text-sm font-medium text-gray-300">Degree of Study</label>
+                        <input type="text" id="degree" name="degree" required
+                            placeholder="B.Tech Computer Science Engineering"
+                            class="mt-1 w-full px-4 py-2 border rounded-lg">
+                    </div>
+
+                    <div>
+                        <label for="branch" class="block text-sm font-medium text-gray-300">Branch /
+                            Specialization</label>
+                        <input type="text" id="branch" name="branch" required placeholder="Data Science / AI & ML"
+                            class="mt-1 w-full px-4 py-2 border rounded-lg">
+                    </div>
+
+                    <div>
+                        <label for="graduationYear" class="block text-sm font-medium text-gray-300">Expected Graduation
+                            Year</label>
+                        <input type="text" id="graduationYear" name="graduationYear" required placeholder="e.g., 2026"
+                            class="mt-1 w-full px-4 py-2 border rounded-lg">
+                    </div>
+
+                    <div>
+                        <label for="gpa" class="block text-sm font-medium text-gray-300">Current GPA / CGPA
+                            (Percentage)</label>
+                        <input type="text" id="gpa" name="gpa" required placeholder="e.g., 8.5 or 85%"
+                            class="mt-1 w-full px-4 py-2 border rounded-lg">
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-xl font-bold text-gray-200 mb-4 border-b border-gray-700 pb-2">Academic Skills</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <div>
+                        <label for="programmingLanguages" class="block text-sm font-medium text-gray-300">Programming
+                            Languages</label>
+                        <textarea id="programmingLanguages" name="programmingLanguages" rows="3"
+                            placeholder="e.g., Python, Java, C++, JavaScript"
+                            class="mt-1 w-full px-4 py-2 border rounded-lg"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="technicalSkills" class="block text-sm font-medium text-gray-300">Technical
+                            Skills</label>
+                        <textarea id="technicalSkills" name="technicalSkills" rows="3"
+                            placeholder="e.g., Web Development, Machine Learning, Data Analysis"
+                            class="mt-1 w-full px-4 py-2 border rounded-lg"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="frameworks" class="block text-sm font-medium text-gray-300">Frameworks &
+                            Libraries</label>
+                        <textarea id="frameworks" name="frameworks" rows="3"
+                            placeholder="e.g., React, Django, TensorFlow, Spring Boot"
+                            class="mt-1 w-full px-4 py-2 border rounded-lg"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="databases" class="block text-sm font-medium text-gray-300">Databases & Tools</label>
+                        <textarea id="databases" name="databases" rows="3"
+                            placeholder="e.g., MySQL, MongoDB, Git, Docker"
+                            class="mt-1 w-full px-4 py-2 border rounded-lg"></textarea>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label for="certifications" class="block text-sm font-medium text-gray-300">Certifications &
+                            Courses</label>
+                        <textarea id="certifications" name="certifications" rows="3"
+                            placeholder="e.g., AWS Solutions Architect, Google Cloud Certified, etc."
+                            class="mt-1 w-full px-4 py-2 border rounded-lg"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <div class="pt-4 border-t border-gray-700">
+                <button type="submit"
+                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-lg font-semibold text-white bg-indigo-600 hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 focus:ring-offset-gray-900">
+                    Save Profile & Go to Dashboard
+                </button>
+            </div>
+        </form>
+
+    </div>
+    </div>
+
+    <script>
+        // Fetch current profile data to pre-fill form
+        fetch('/api/user/me')
+            .then(res => {
+                if (res.ok) return res.json();
+                throw new Error('Not logged in');
+            })
+            .then(data => {
+                // Pre-fill basic details from User model if available
+                if (data.fullName) document.getElementById('fullName').value = data.fullName;
+                if (data.email) document.getElementById('email').value = data.email;
+
+                // Pre-fill student profile details if available
+                if (data.profileDetails) {
+                    const p = data.profileDetails;
+                    if (p.dob) document.getElementById('dob').value = new Date(p.dob).toISOString().split('T')[0];
+                    if (p.gender) document.getElementById('gender').value = p.gender;
+                    if (p.mobile) document.getElementById('mobile').value = p.mobile;
+
+                    if (p.college) document.getElementById('college').value = p.college;
+                    if (p.degree) document.getElementById('degree').value = p.degree;
+                    if (p.branch) document.getElementById('branch').value = p.branch;
+                    if (p.graduationYear) document.getElementById('graduationYear').value = p.graduationYear;
+                    if (p.gpa) document.getElementById('gpa').value = p.gpa;
+
+                    if (p.programmingLanguages) document.getElementById('programmingLanguages').value = p.programmingLanguages;
+                    if (p.technicalSkills) document.getElementById('technicalSkills').value = p.technicalSkills;
+                    if (p.frameworks) document.getElementById('frameworks').value = p.frameworks;
+                    if (p.databases) document.getElementById('databases').value = p.databases;
+                    if (p.certifications) document.getElementById('certifications').value = p.certifications;
+                }
+            })
+            .catch(err => console.error('Error fetching profile:', err));
+    </script>
+</body>
+
+</html>

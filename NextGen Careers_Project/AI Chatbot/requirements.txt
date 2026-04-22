@@ -1,0 +1,21 @@
+Flask==2.3.3
+Flask-CORS==4.0.0
+scikit-learn==1.0.2  # Older, easier to install
+numpy==1.21.0
+
+
+What you’ve implemented (impressive)
+You cover:
+Resume for freshers (no experience)
+Resume length (1 vs 2 page)
+Resume structure
+Skills section (technical + soft)
+Project descriptions (with templates)
+Certifications
+Career objective
+ATS-friendly resume
+Honesty & exaggeration rules
+CGPA handling
+Extracurriculars
+Common mistakes
+Multiple resume versions

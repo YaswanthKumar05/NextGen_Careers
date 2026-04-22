@@ -1,0 +1,54 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "session_id": "session_1766153282428_13wgwquqz",
+      "name": "yaswanth",
+      "degree": "computer science",
+      "year": "4th",
+      "interest": "ui/ux design",
+      "progress": 100,
+      "created_at": "2025-12-19 14:08:02",
+      "updated_at": "2025-12-19 14:09:43"
+    },
+    {
+      "id": 2,
+      "session_id": "session_1766154109727_67j7l8rge",
+      "name": null,
+      "degree": null,
+      "year": null,
+      "interest": null,
+      "progress": 0,
+      "created_at": "2025-12-19 14:21:49",
+      "updated_at": "2025-12-19 14:21:49"
+    }
+  ],
+  "conversations": [
+    {
+      "id": 2,
+      "session_id": "session_1766153282428_13wgwquqz",
+      "user_message": "How much salary for web development?",
+      "bot_response": "Average salaries in India (Entry to Mid level): Web Development: Rs 4-12 LPA, Data Science: Rs 6-15 LPA, Mobile Development: Rs 5-14 LPA, Cybersecurity: Rs 5-16 LPA, Cloud Computing: Rs 6-18 LPA, UI/UX Design: Rs 4-12 LPA. *Varies by experience, location, company, and skills*",
+      "timestamp": "2025-12-19 14:10:18"
+    },
+    {
+      "id": 1,
+      "session_id": "session_1766153282428_13wgwquqz",
+      "user_message": "Best resources for learning",
+      "bot_response": "Recommended resources: Free: FreeCodeCamp, YouTube (Web Dev Simplified, FreeCodeCamp, TechWorld with Nana). Courses: Coursera, edX, Udemy (sales). Practice: LeetCode, HackerRank, Codewars, Frontend Mentor. Books: 'You Don't Know JS', 'Python Crash Course', 'Design of Everyday Things'. Communities: Discord servers, LinkedIn groups, local meetups",
+      "timestamp": "2025-12-19 14:10:07"
+    }
+  ],
+  "statistics": {
+    "total_users": 2,
+    "total_messages": 2,
+    "top_interests": [
+      {
+        "interest": "ui/ux design",
+        "count": 1
+      }
+    ],
+    "active_days": 1
+  },
+  "backup_date": "2025-12-19T19:52:41.247995"
+}

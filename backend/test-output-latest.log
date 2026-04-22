@@ -1,0 +1,112 @@
+  console.info
+    [HPM] Proxy created: /  -> http://localhost:5000
+
+      at Logger.info (../node_modules/http-proxy-middleware/dist/logger.js:47:27)
+
+  console.log
+    Connected to MongoDB
+
+      at log (server.js:75:25)
+
+  console.log
+    [2026-03-04T14:07:23.038Z] POST /api/auth/signup - Session User: undefined Session Admin: undefined
+
+      at log (server.js:51:13)
+
+  console.log
+    Signup Body: {
+      fullName: 'API Test User',
+      email: 'e2e_api_test@test.com',
+      password: 'password123',
+      academicYear: 3,
+      branch: 'CSE',
+      careerGoal: 'Software Engineer'
+    }
+
+      at log (server.js:82:13)
+
+  console.log
+    User created: e2e_api_test@test.com
+
+      at log (server.js:101:17)
+
+  console.log
+    [2026-03-04T14:07:23.110Z] POST /api/auth/signup - Session User: undefined Session Admin: undefined
+
+      at log (server.js:51:13)
+
+  console.log
+    Signup Body: {
+      fullName: 'Another User',
+      email: 'e2e_api_test@test.com',
+      password: 'password123',
+      academicYear: 2,
+      branch: 'ECE',
+      careerGoal: 'Hardware Engineer'
+    }
+
+      at log (server.js:82:13)
+
+  console.log
+    [2026-03-04T14:07:23.122Z] POST /api/auth/login - Session User: undefined Session Admin: undefined
+
+      at log (server.js:51:13)
+
+  console.log
+    Login attempt: e2e_api_test@test.com
+
+      at log (server.js:119:13)
+
+  console.log
+    Login successful for: e2e_api_test@test.com
+
+      at log (server.js:132:17)
+
+  console.log
+    [2026-03-04T14:07:23.135Z] POST /api/auth/login - Session User: undefined Session Admin: undefined
+
+      at log (server.js:51:13)
+
+  console.log
+    Login attempt: e2e_api_test@test.com
+
+      at log (server.js:119:13)
+
+  console.log
+    [2026-03-04T14:07:23.143Z] POST /api/resume/saveV2 - Session User: undefined Session Admin: undefined
+
+      at log (server.js:51:13)
+
+  console.log
+    [2026-03-04T14:07:23.151Z] POST /api/resume/saveV2 - Session User: 69a83c9bb35d01179734a236 Session Admin: undefined
+
+      at log (server.js:51:13)
+
+PASS tests/api.test.js
+  Express API Endpoints Validation
+    ΓêÜ should successfully register a new user (93 ms)
+    ΓêÜ should prevent duplicate email registration (11 ms)
+    ΓêÜ should successfully log in the existing user (14 ms)
+    ΓêÜ should reject invalid credentials during login (8 ms)
+    ΓêÜ should reject /api/resume/saveV2 if user is NOT logged in (6 ms)
+    ΓêÜ should successfully execute /api/resume/saveV2 when session exists (19 ms)
+
+PASS tests/models.test.js
+  Database Models Validation
+    User Model
+      ΓêÜ should require a fullName, email, and password (3 ms)
+      ΓêÜ should save a valid user successfully (43 ms)
+    Admin Model
+      ΓêÜ should default role to admin (2 ms)
+    Resume Model
+      ΓêÜ should require a userId reference (1 ms)
+      ΓêÜ should structure arrays correctly and default download count to 0 (4 ms)
+
+Test Suites: 2 passed, 2 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        1.553 s, estimated 3 s
+Ran all test suites.
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest with `--detectOpenHandles` to troubleshoot this issue.

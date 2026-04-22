@@ -1,0 +1,7 @@
+26:gemini_api_key = os.getenv("GEMINI_API_KEY")
+27:if gemini_api_key:
+28:    genai.configure(api_key=gemini_api_key)
+231:        if gemini_api_key:
+270:                if gemini_api_key:
+271:                    print(f"[DEBUG] Using Gemini API with key: {gemini_api_key[:5]}...{gemini_api_key[-4:]}")
+272:                    genai.configure(api_key=gemini_api_key)

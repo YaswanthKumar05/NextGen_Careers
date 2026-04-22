@@ -1,0 +1,78 @@
+{
+    "general_responses": {
+        "greeting": "Hello! I'm your AI Career Assistant. I can help you with career guidance, skill recommendations, learning paths, salary information, project ideas, and interview preparation.",
+        "unrelated": "I specialize in career guidance and technical education. Please ask me questions related to careers, education, skills, technology, or learning.",
+        "help": "I can help you with career planning, skill development, learning resources, salary information, project ideas, and interview preparation.",
+        "fallback": "I understand you're asking about career-related topics. Could you be more specific about what you'd like to know?"
+    },
+    
+    "intents": [
+        {
+            "tag": "greeting",
+            "patterns": ["hello", "hi", "hey", "greetings", "good morning", "good afternoon", "good evening"],
+            "responses": ["Hello! I'm your AI Career Assistant. How can I help you with your career planning today?"]
+        },
+        {
+            "tag": "goodbye",
+            "patterns": ["bye", "goodbye", "see you", "exit", "quit", "thanks bye"],
+            "responses": ["Goodbye! Wishing you all the best in your career journey!"]
+        },
+        {
+            "tag": "thanks",
+            "patterns": ["thanks", "thank you", "thank you so much", "appreciate it", "grateful"],
+            "responses": ["You're welcome! I'm glad I could help. Come back anytime you need guidance!"]
+        },
+        {
+            "tag": "skills",
+            "patterns": ["what skills", "what should I learn", "how to learn", "skills needed", "what skills do I need"],
+            "responses": ["I can help you identify the right skills for your career path. Tell me which career interests you."]
+        },
+        {
+            "tag": "salary",
+            "patterns": ["salary", "earnings", "how much money", "pay", "income", "package", "lpa"],
+            "responses": ["Salary information varies by role, experience, and location. Tell me which career you're interested in for specific salary details."]
+        },
+        {
+            "tag": "resources",
+            "patterns": ["resources", "where to learn", "best courses", "tutorials", "learning materials", "books", "platforms"],
+            "responses": ["I have verified learning resources for various careers. First, tell me which career path you're pursuing."]
+        },
+        {
+            "tag": "projects",
+            "patterns": ["projects", "portfolio", "what to build", "project ideas", "what projects should I do"],
+            "responses": ["Building projects is crucial for your portfolio. Let me know your career interest for specific project ideas."]
+        },
+        {
+            "tag": "interview",
+            "patterns": ["interview", "job interview", "how to prepare", "interview questions", "resume", "cv", "job search"],
+            "responses": ["I can help with interview preparation! Let me know which role you're targeting."]
+        }
+    ],
+    
+    "qa_knowledge_base": {
+        "skills_development": [
+            {
+                "question": "what skills for software development",
+                "answer": "For Software Development: Java/Python, Data Structures, Algorithms, OOP, Git, Web Technologies, System Design"
+            },
+            {
+                "question": "what skills for data science",
+                "answer": "For Data Science: Python/R, Statistics, Machine Learning, SQL, Data Visualization, Pandas, NumPy"
+            },
+            {
+                "question": "what skills for web development",
+                "answer": "For Web Development: HTML/CSS, JavaScript, React/Node.js, Databases, REST APIs, Git, Deployment"
+            }
+        ],
+        "salary_information": [
+            {
+                "question": "salary for software developer",
+                "answer": "Software Developer: Entry: ₹4-8 LPA, Mid: ₹10-20 LPA, Senior: ₹20-40 LPA in India"
+            },
+            {
+                "question": "salary for data scientist",
+                "answer": "Data Scientist: Entry: ₹5-9 LPA, Mid: ₹12-25 LPA, Senior: ₹25-45 LPA in India"
+            }
+        ]
+    }
+}

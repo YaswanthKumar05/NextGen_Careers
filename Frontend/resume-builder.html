@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - NextGen Careers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;600;700&display=swap');
+
+        /* Base Dark Theme Setup */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117;
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+
+        .themed-background {
+            background-color: #0d1117;
+            background-image:
+                radial-gradient(at 90% 10%, rgba(30, 64, 175, 0.15) 0%, transparent 60%),
+                radial-gradient(at 10% 100%, rgba(59, 7, 100, 0.25) 0%, transparent 50%);
+            background-repeat: no-repeat;
+            background-size: cover;
+            min-height: 100vh;
+        }
+
+        .builder-container {
+            max-width: 1600px;
+        }
+
+        .form-panel {
+            background-color: #111827;
+            border-color: #374151;
+            height: fit-content;
+        }
+
+        input,
+        select,
+        textarea {
+            background-color: #374151;
+            border-color: #4b5563;
+            color: #e5e7eb;
+            transition: all 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 1px #6366f1;
+        }
+
+        .preview-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            overflow: visible;
+        }
+
+        .resume-preview-panel {
+            width: 210mm;
+            min-height: 297mm;
+            background-color: #ffffff;
+            color: #111827;
+            padding: 12mm 15mm;
+            box-sizing: border-box;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transform-origin: top center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Template Selection UI --- */
+        #template-selector-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 17, 23, 0.95);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .template-card {
+            background: #1f2937;
+            border: 2px solid #374151;
+            border-radius: 12px;
+            padding: 1rem;
+            width: 250px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+        }
+
+        .template-card:hover {
+            transform: translateY(-10px);
+            border-color: #6366f1;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+        }
+
+        .template-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            background: #ffffff;
+        }
+
+        /* --- Template Specific Styles --- */
+
+        /* 1. Classic (Existing) */
+        .tpl-classic {
+            font-family: 'Times New Roman', serif;
+        }
+
+        .tpl-classic .res-name {
+            color: #2b6cb0;
+            font-size: 26pt;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        .tpl-classic .res-section {
+            color: #2b6cb0;
+            font-size: 13pt;
+            border-bottom: 1px solid #9ca3af;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .tpl-classic .res-item-title {
+            font-weight: bold;
+            font-size: 11pt;
+        }
+
+        /* 2. Modern */
+        .tpl-modern {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tpl-modern .res-name {
+            color: #111827;
+            font-size: 24pt;
+            text-align: left;
+            font-weight: 800;
+            border-left: 8px solid #6366f1;
+            padding-left: 15px;
+        }
+
+        .tpl-modern .res-section {
+            color: #6366f1;
+            font-size: 11pt;
+            font-weight: 900;
+            background: #f3f4f6;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+
+        .tpl-modern .res-item-title {
+            font-weight: 700;
+            font-size: 11pt;
+            color: #1f2937;
+        }
+
+        /* 3. Elegant / Minimal */
+        .tpl-elegant {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .tpl-elegant .res-name {
+            color: #374151;
+            font-size: 22pt;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 4px;
+        }
+
+        .tpl-elegant .res-section {
+            color: #374151;
+            font-size: 10pt;
+            text-align: center;
+            letter-spacing: 2px;
+            font-weight: bold;
+            padding: 10px 0;
+            border-top: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+            margin-top: 20px;
+        }
+
+        .tpl-elegant .res-item-title {
+            font-weight: 600;
+            font-size: 11pt;
+        }
+
+        .resume-date {
+            float: right;
+            font-size: 10pt;
+            font-weight: normal;
+        }
+
+        .resume-bullet-list {
+            margin-left: 18px;
+            list-style-type: disc;
+            font-size: 10pt;
+            color: #374151;
+        }
+
+        .resume-bullet-list li {
+            margin-bottom: 1px;
+            text-align: justify;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 210px 1fr;
+            gap: 10px;
+            font-size: 10pt;
+            margin-bottom: 3px;
+        }
+
+        .skills-label {
+            font-weight: bold;
+            color: #111827;
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 0;
+                /* Remove browser margins */
+            }
+
+            body {
+                background: white !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Hide everything except the builder container */
+            body>*:not(.builder-container) {
+                display: none !important;
+            }
+
+            /* Inside builder container, hide the header */
+            .builder-container>div:first-child {
+                display: none !important;
+            }
+
+            /* Container Grid layout to block to prevent side-by-side */
+            .builder-container>.grid {
+                display: block !important;
+                gap: 0 !important;
+            }
+
+            /* Hide the form panel */
+            .form-panel {
+                display: none !important;
+            }
+
+            /* The preview side wrappers */
+            .w-full.lg\\:sticky {
+                display: block !important;
+            }
+
+            /* Hide the "Live A4 Preview / Download" dark header */
+            .bg-gray-900.p-4.rounded-t-xl {
+                display: none !important;
+            }
+
+            .preview-container {
+                display: block !important;
+                padding: 0 !important;
+                border: none !important;
+                background: white !important;
+                border-radius: 0 !important;
+            }
+
+            #resume-preview {
+                position: relative;
+                width: 210mm;
+                height: 297mm;
+                max-height: 297mm;
+                overflow: hidden;
+                transform: none !important;
+                margin: 0 auto !important;
+                padding: 12mm 15mm !important;
+                box-shadow: none !important;
+                border: none !important;
+                line-height: 1.3;
+                page-break-after: avoid;
+                page-break-inside: avoid;
+            }
+
+            #resume-content {
+                height: 100%;
+                overflow: hidden;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/assets/css/feedback.css">
+</head>
+
+<body class="py-6 themed-background">
+
+    <!-- Template Selector Overlay -->
+    <div id="template-selector-overlay">
+        <h2 class="text-4xl font-bold text-white mb-2">Select Your Masterpiece</h2>
+        <p class="text-gray-400 mb-12">Click a style to begin building your professional future</p>
+
+        <div class="flex flex-wrap justify-center gap-10">
+            <!-- Template 1: Classic Academic -->
+            <div class="template-card" onclick="selectTemplate('tpl-classic')">
+                <img src="assets/templates/classic.png" alt="Classic Template"
+                    class="w-full h-72 object-cover rounded-lg mb-3 shadow-lg border border-gray-600 bg-white">
+                <h3 class="text-lg font-bold text-white">Classic Academic</h3>
+                <p class="text-xs text-gray-400 mt-1">Professional serif, navy accents, single-column.</p>
+            </div>
+
+            <!-- Template 2: Modern Professional -->
+            <div class="template-card" onclick="selectTemplate('tpl-modern')">
+                <img src="assets/templates/modern.png" alt="Modern Template"
+                    class="w-full h-72 object-cover rounded-lg mb-3 shadow-lg border border-gray-600 bg-white">
+                <h3 class="text-lg font-bold text-white">Modern Professional</h3>
+                <p class="text-xs text-gray-400 mt-1">Sleek sans-serif, bold colors, and dynamic spacing.</p>
+            </div>
+
+            <!-- Template 3: Minimalist Elegant -->
+            <div class="template-card" onclick="selectTemplate('tpl-elegant')">
+                <img src="assets/templates/minimalist.png" alt="Minimalist Template"
+                    class="w-full h-72 object-cover rounded-lg mb-3 shadow-lg border border-gray-600 bg-white">
+                <h3 class="text-lg font-bold text-white">Minimalist Elegant</h3>
+                <p class="text-xs text-gray-400 mt-1">Spacious, centered, and sophisticated typography.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="builder-container mx-auto p-4 md:p-8">
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-100">Resume Builder</h1>
+                <p class="text-gray-400">Live Customization & Template Mastery</p>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button onclick="showFeedbackModal('Resume Builder', 'Resume')"
+                    class="px-5 py-2 bg-indigo-600/10 hover:bg-indigo-600/20 text-indigo-400 rounded-full text-sm border border-indigo-500/30 transition">
+                    <i class="fas fa-comment-alt mr-2"></i> Feedback
+                </button>
+                <button onclick="showTemplateSelector()"
+                    class="px-5 py-2 bg-gray-800 hover:bg-gray-700 text-gray-200 rounded-full text-sm border border-gray-700 transition">
+                    <i class="fas fa-layer-group mr-2"></i> Change Template
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1.2fr_800px] gap-8">
+            <!-- Form Side -->
+            <div
+                class="form-panel p-6 md:p-10 rounded-xl shadow-2xl border flex flex-col gap-8 h-screen overflow-y-auto sticky top-4 custom-scrollbar">
+                <form id="resumeForm" class="space-y-12 pb-20">
+                    <section id="contact" class="form-group">
+                        <h2 class="text-2xl font-bold text-indigo-400 border-b border-gray-700 pb-2 mb-4">1. Personal
+                            Info</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Full Name" name="fullName" id="in-name"
+                                class="px-3 py-2 border rounded-lg">
+                            <input type="email" placeholder="Email ID" name="email" id="in-email"
+                                class="px-3 py-2 border rounded-lg">
+                            <input type="tel" placeholder="Mobile Number" name="mobile"
+                                class="px-3 py-2 border rounded-lg">
+                            <input type="text" placeholder="Location (City, State)" name="location"
+                                class="px-3 py-2 border rounded-lg">
+                            <input type="text" placeholder="LinkedIn URL" name="linkedin"
+                                class="px-3 py-2 border rounded-lg">
+                            <input type="text" placeholder="GitHub URL" name="github"
+                                class="px-3 py-2 border rounded-lg">
+                            <input type="text" placeholder="LeetCode URL" name="leetcode"
+                                class="px-3 py-2 border rounded-lg col-span-2">
+                        </div>
+                        <textarea name="objective" rows="3" placeholder="Objective / Summary"
+                            class="w-full mt-4 px-4 py-2 border rounded-lg"></textarea>
+                    </section>
+
+                    <section id="skills" class="form-group">
+                        <h2 class="text-2xl font-bold text-indigo-400 border-b border-gray-700 pb-2 mb-4">2. Technical
+                            Skills</h2>
+                        <div class="space-y-3">
+                            <input type="text" name="skill_prog" placeholder="Languages (e.g. Java, Python)"
+                                class="w-full px-3 py-2 border rounded-lg">
+                            <input type="text" name="skill_web" placeholder="Web Tech (e.g. HTML, React)"
+                                class="w-full px-3 py-2 border rounded-lg">
+                            <input type="text" name="skill_db" placeholder="Databases"
+                                class="w-full px-3 py-2 border rounded-lg">
+                            <input type="text" name="skill_tools" placeholder="Tools / Cloud"
+                                class="w-full px-3 py-2 border rounded-lg">
+                            <input type="text" name="skill_soft" placeholder="Soft Skills"
+                                class="w-full px-3 py-2 border rounded-lg">
+                        </div>
+                    </section>
+
+                    <section id="experience" class="form-group">
+                        <h2 class="text-2xl font-bold text-indigo-400 border-b border-gray-700 pb-2 mb-4">3. Experience
+                        </h2>
+                        <div id="experience-entries" class="space-y-4"></div>
+                        <button type="button" onclick="createExperienceEntry()"
+                            class="mt-4 text-indigo-400 hover:text-indigo-300 text-sm font-semibold">+ Add
+                            Experience</button>
+                    </section>
+
+                    <section id="projects" class="form-group">
+                        <h2 class="text-2xl font-bold text-indigo-400 border-b border-gray-700 pb-2 mb-4">4. Projects
+                        </h2>
+                        <div id="project-entries" class="space-y-4"></div>
+                        <button type="button" onclick="createProjectEntry()"
+                            class="mt-4 text-indigo-400 hover:text-indigo-300 text-sm font-semibold">+ Add
+                            Project</button>
+                    </section>
+
+                    <section id="education" class="form-group">
+                        <h2 class="text-2xl font-bold text-indigo-400 border-b border-gray-700 pb-2 mb-4">5. Education
+                        </h2>
+                        <div id="education-entries" class="space-y-4"></div>
+                        <button type="button" onclick="createEducationEntry()"
+                            class="mt-4 text-indigo-400 hover:text-indigo-300 text-sm font-semibold">+ Add
+                            Education</button>
+                    </section>
+
+                    <section id="achievements" class="form-group">
+                        <h2 class="text-2xl font-bold text-indigo-400 border-b border-gray-700 pb-2 mb-4">6.
+                            Achievements</h2>
+                        <textarea name="achievements" rows="4" placeholder="Certifications: ...&#10;Hackathons: ..."
+                            class="w-full px-4 py-2 border rounded-lg"></textarea>
+                    </section>
+                </form>
+            </div>
+
+            <!-- Preview Side -->
+            <div class="w-full lg:sticky lg:top-4 self-start">
+                <div class="bg-gray-900 p-4 rounded-t-xl flex justify-between items-center border border-gray-700">
+                    <span class="text-white font-medium"><i class="fas fa-eye mr-2"></i> Live A4 Preview</span>
+                    <button type="button" onclick="downloadResume()"
+                        class="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-sm transition">Download
+                        PDF</button>
+                </div>
+                <div class="preview-container bg-gray-800/30 rounded-b-xl border border-t-0 border-gray-700 py-8">
+                    <div id="resume-preview" class="resume-preview-panel tpl-classic">
+                        <div id="resume-content">
+                            <!-- Template Content Injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTemplate = 'tpl-classic';
+
+        function selectTemplate(tpl) {
+            currentTemplate = tpl;
+            const preview = document.getElementById('resume-preview');
+            preview.className = 'resume-preview-panel ' + tpl;
+            document.getElementById('template-selector-overlay').style.display = 'none';
+            if (window.updatePreview) window.updatePreview();
+        }
+
+        function showTemplateSelector() {
+            document.getElementById('template-selector-overlay').style.display = 'flex';
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const form = document.getElementById('resumeForm');
+
+
+            const updatePreview = () => {
+                const fd = new FormData(form);
+                const content = document.getElementById('resume-content');
+
+                const name = fd.get('fullName') || 'YOUR FULL NAME';
+                const email = fd.get('email') || 'email@example.com';
+                const mobile = fd.get('mobile') || '+91 00000 00000';
+                const loc = fd.get('location') || 'City, State, Country';
+                const obj = fd.get('objective') || 'Describe your professional goals and aspirations here...';
+
+                // TEMPLATE RENDERING LOGIC
+                if (currentTemplate === 'tpl-classic') {
+                    content.innerHTML = `
+                        <div class="header-section text-center mb-6">
+                            <h1 class="res-name uppercase mb-2">${name}</h1>
+                            <div class="text-[9pt] text-gray-700 flex justify-center gap-2 flex-wrap items-center">
+                                <span><i class="fas fa-map-marker-alt mr-1"></i>${loc}</span>
+                                <span class="text-gray-400">|</span>
+                                <span><i class="fas fa-envelope mr-1"></i>${email}</span>
+                                <span class="text-gray-400">|</span>
+                                <span><i class="fas fa-phone mr-1"></i>${mobile}</span>
+                            </div>
+                            <div class="text-[9pt] text-blue-800 flex justify-center gap-4 mt-1 font-semibold underline">
+                                ${fd.get('linkedin') ? `<a href="${fd.get('linkedin')}" target="_blank" class="hover:text-blue-600 transition">LinkedIn</a>` : ''}
+                                ${fd.get('github') ? `<a href="${fd.get('github')}" target="_blank" class="hover:text-blue-600 transition">GitHub</a>` : ''}
+                                ${fd.get('leetcode') ? `<a href="${fd.get('leetcode')}" target="_blank" class="hover:text-blue-600 transition">LeetCode</a>` : ''}
+                            </div>
+                        </div>
+                        ${renderCoreSections(fd, obj)}
+                    `;
+                } else if (currentTemplate === 'tpl-modern') {
+                    content.innerHTML = `
+                        <div class="grid grid-cols-[1fr_240px] gap-6 mb-8 items-center">
+                            <div class="border-l-[10px] border-indigo-600 pl-6">
+                                <h1 class="res-name uppercase !text-left !text-[24pt] leading-tight">${name}</h1>
+                                <p class="text-indigo-600 font-bold mt-1 tracking-widest text-[10pt] uppercase">Curated Professional</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-xl text-[8.5pt] flex flex-col gap-1.5 border border-gray-100 shadow-sm">
+                                <div class="flex items-center gap-2 text-gray-800"><i class="fas fa-map-marker-alt text-indigo-500"></i> ${loc}</div>
+                                <div class="flex items-center gap-2 text-gray-800"><i class="fas fa-envelope text-indigo-500"></i> ${email}</div>
+                                <div class="flex items-center gap-2 text-gray-800"><i class="fas fa-phone text-indigo-500"></i> ${mobile}</div>
+                                <div class="mt-2 pt-2 border-t border-gray-200 flex flex-col gap-1">
+                                    ${fd.get('linkedin') ? `<a href="${fd.get('linkedin')}" target="_blank" class="flex items-center gap-2 hover:text-indigo-600 transition"><i class="fab fa-linkedin text-indigo-500"></i>LinkedIn</a>` : ''}
+                                    ${fd.get('github') ? `<a href="${fd.get('github')}" target="_blank" class="flex items-center gap-2 hover:text-indigo-600 transition"><i class="fab fa-github text-indigo-500"></i>GitHub</a>` : ''}
+                                    ${fd.get('leetcode') ? `<a href="${fd.get('leetcode')}" target="_blank" class="flex items-center gap-2 hover:text-indigo-600 transition"><i class="fas fa-code text-indigo-500"></i>LeetCode</a>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                        ${renderCoreSections(fd, obj)}
+                    `;
+                } else if (currentTemplate === 'tpl-elegant') {
+                    content.innerHTML = `
+                        <div class="text-center py-8 border-b border-gray-100 mb-8">
+                            <h1 class="res-name uppercase mb-3 tracking-[5px] !font-light text-gray-800">${name}</h1>
+                            <div class="text-[8.5pt] text-gray-500 flex justify-center items-center gap-4 uppercase tracking-widest">
+                                <span>${loc}</span>
+                                <span>•</span>
+                                <span>${email}</span>
+                                <span>•</span>
+                                <span>${mobile}</span>
+                            </div>
+                        </div>
+                        ${renderCoreSections(fd, obj)}
+                    `;
+                }
+            };
+
+            function renderCoreSections(fd, obj) {
+                // Formatting Helpers
+                const truncateWords = (str, maxWords) => {
+                    if (!str) return '';
+                    const words = str.split(/\s+/);
+                    if (words.length > maxWords) return words.slice(0, maxWords).join(' ') + '...';
+                    return str;
+                };
+
+                const parseList = (str, maxItems) => {
+                    if (!str) return [];
+                    return str.split(',').map(s => s.trim()).filter(Boolean).slice(0, maxItems).join(', ');
+                };
+
+                // Truncate objective to ~50-60 words (3 lines)
+                const safeObjective = truncateWords(obj, 55);
+
+                const renderSkillCategory = (label, rawString) => {
+                    const parsed = parseList(rawString, 5); // Max 5 skills per category
+                    return renderSkill(label, parsed);
+                };
+
+                // Skills: Maximum 4 categories
+                let skillCategoriesHTML = '';
+                const cats = [
+                    { label: 'Languages', val: fd.get('skill_prog') },
+                    { label: 'Frameworks', val: fd.get('skill_web') },
+                    { label: 'Databases', val: fd.get('skill_db') },
+                    { label: 'Tools', val: fd.get('skill_tools') },
+                    { label: 'Professional', val: fd.get('skill_soft') }
+                ].filter(c => c.val && c.val.trim().length > 0).slice(0, 4); // Take max 4
+
+                cats.forEach(c => {
+                    skillCategoriesHTML += renderSkillCategory(c.label, c.val);
+                });
+
+                return `
+                <div class="res-section uppercase">Overview</div>
+                <p class="text-[10pt] mt-2 text-justify leading-relaxed text-gray-800">${safeObjective}</p>
+
+                <div class="res-section uppercase">Technical Expertise</div>
+                <div class="mt-2 space-y-1">
+                    ${skillCategoriesHTML}
+                </div>
+
+                <div class="res-section uppercase">Experience</div>
+                <div class="mt-2">
+                    ${renderRepeater(fd, 'exp_company[]', 1, (val, i) => `
+                            <div class="mb-3">
+                                <div class="flex justify-between font-bold">
+                                    <span class="res-item-title">${val} | ${fd.getAll('exp_role[]')[i]}</span>
+                                    <span class="resume-date italic text-gray-600">${fd.getAll('exp_dates[]')[i]}</span>
+                                </div>
+                                <div class="text-xs text-gray-500 italic mb-1">${fd.getAll('exp_location[]')[i]}</div>
+                                <ul class="resume-bullet-list">
+                                    ${fd.getAll('exp_bullets[]')[i].split('\n').filter(b => b.trim()).slice(0, 4).map(b => `<li>${b.trim()}</li>`).join('')}
+                                </ul>
+                            </div>
+                        `)}
+                </div>
+
+                <div class="res-section uppercase">Notable Projects</div>
+                <div class="mt-2 text-gray-800">
+                    ${renderRepeater(fd, 'proj_title[]', 2, (val, i) => `
+                            <div class="mb-3">
+                                <div class="flex justify-between font-bold">
+                                    <span class="res-item-title">${val}</span>
+                                    <span class="resume-date text-blue-700">${fd.getAll('proj_tech[]')[i]}</span>
+                                </div>
+                                <ul class="resume-bullet-list">
+                                    ${fd.getAll('proj_bullets[]')[i].split('\n').filter(b => b.trim()).slice(0, 3).map(b => `<li>${b.trim()}</li>`).join('')}
+                                </ul>
+                            </div>
+                        `)}
+                </div>
+
+                <div class="res-section uppercase">Education</div>
+                <div class="mt-2 text-gray-800">
+                    ${renderRepeater(fd, 'edu_degree[]', 1, (val, i) => `
+                            <div class="mb-2">
+                                <div class="flex justify-between font-bold">
+                                    <span class="res-item-title">• ${val}</span>
+                                    <span class="resume-date">${fd.getAll('edu_dates[]')[i]}</span>
+                                </div>
+                                <div class="ml-5 text-[10pt]">${fd.getAll('edu_college[]')[i]} (${fd.getAll('edu_gpa[]')[i]})</div>
+                            </div>
+                        `)}
+                </div>
+
+                <div class="res-section uppercase">Certifications & Information</div>
+                <ul class="resume-bullet-list mt-2 text-gray-800">
+                    ${(fd.get('achievements') || '').split('\n').filter(a => a.trim()).slice(0, 3).map(a => `<li>${a.trim()}</li>`).join('')}
+                </ul>
+                `;
+            }
+
+            function renderSkill(label, val) {
+                if (!val) return '';
+                return `<div class="skills-grid"><span class="skills-label">${label}:</span><span class="text-gray-700">${val}</span></div>`;
+            }
+
+            function renderRepeater(fd, key, maxItems, callback) {
+                const vals = fd.getAll(key).filter(v => v.trim());
+                return vals.slice(0, maxItems).map((v, i) => callback(v, i)).join('');
+            }
+
+            form.addEventListener('input', updatePreview);
+            window.updatePreview = updatePreview;
+
+            // Repeater Functions
+            window.createExperienceEntry = () => {
+                const entry = document.createElement('div');
+                entry.className = "p-4 bg-gray-800 rounded-lg relative group border border-gray-700";
+                entry.innerHTML = `
+                <button type="button" onclick="this.parentElement.remove(); updatePreview();" class="absolute top-2 right-2 text-red-500 opacity-0 group-hover:opacity-100 transition">✕</button>
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="text" name="exp_company[]" placeholder="Company" class="px-2 py-1 rounded">
+                        <input type="text" name="exp_role[]" placeholder="Role" class="px-2 py-1 rounded">
+                            <input type="text" name="exp_dates[]" placeholder="Dates" class="px-2 py-1 rounded">
+                                <input type="text" name="exp_location[]" placeholder="Location" class="px-2 py-1 rounded">
+                                    <textarea name="exp_bullets[]" rows="2" placeholder="Tasks (one per line)" class="col-span-2 px-2 py-1 rounded"></textarea>
+                                </div>
+                                `;
+                document.getElementById('experience-entries').appendChild(entry);
+                updatePreview();
+            };
+
+            window.createProjectEntry = () => {
+                const entry = document.createElement('div');
+                entry.className = "p-4 bg-gray-800 rounded-lg relative group border border-gray-700";
+                entry.innerHTML = `
+                                <button type="button" onclick="this.parentElement.remove(); updatePreview();" class="absolute top-2 right-2 text-red-500 opacity-0 group-hover:opacity-100 transition">✕</button>
+                                <div class="grid grid-cols-1 gap-3">
+                                    <input type="text" name="proj_title[]" placeholder="Project Name" class="px-2 py-1 rounded">
+                                        <input type="text" name="proj_tech[]" placeholder="Tech Stack" class="px-2 py-1 rounded">
+                                            <textarea name="proj_bullets[]" rows="2" placeholder="Details" class="px-2 py-1 rounded"></textarea>
+                                        </div>
+                                        `;
+                document.getElementById('project-entries').appendChild(entry);
+                updatePreview();
+            };
+
+            window.createEducationEntry = () => {
+                const entry = document.createElement('div');
+                entry.className = "p-4 bg-gray-800 rounded-lg relative group border border-gray-700";
+                entry.innerHTML = `
+                                        <button type="button" onclick="this.parentElement.remove(); updatePreview();" class="absolute top-2 right-2 text-red-500 opacity-0 group-hover:opacity-100 transition">✕</button>
+                                        <div class="grid grid-cols-2 gap-3">
+                                            <input type="text" name="edu_degree[]" placeholder="Degree" class="px-2 py-1 rounded">
+                                                <input type="text" name="edu_dates[]" placeholder="Year" class="px-2 py-1 rounded">
+                                                    <input type="text" name="edu_college[]" placeholder="College" class="col-span-2 px-2 py-1 rounded">
+                                                        <input type="text" name="edu_gpa[]" placeholder="GPA" class="col-span-2 px-2 py-1 rounded">
+                                                        </div>
+                `;
+                document.getElementById('education-entries').appendChild(entry);
+                updatePreview();
+            };
+
+            // Fetch initial user data
+            try {
+                const response = await fetch('/api/user/me');
+                if (response.ok) {
+                    const userData = await response.json();
+                    document.getElementById('in-name').value = userData.fullName || '';
+                    document.getElementById('in-email').value = userData.email || '';
+                    updatePreview();
+                }
+            } catch (err) { }
+
+            // Initial calls
+            createExperienceEntry();
+            createEducationEntry();
+            updatePreview();
+        });
+
+        async function downloadResume() {
+            try {
+                // Collect and save the form data dynamically to the backend API explicitly for tracking
+                const form = document.getElementById('resumeForm');
+                const fd = new FormData(form);
+                fd.append('template', currentTemplate); // Add the template selection
+                const urlencoded = new URLSearchParams(fd).toString();
+
+                await fetch('/api/resume/saveV2', {
+                    method: "POST",
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: urlencoded
+                });
+
+                // Tracking the resume download asynchronously
+                await fetch('/api/resume/increment-download', {
+                    method: "POST",
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({}) // Backend uses session userId
+                });
+            } catch (error) {
+                console.error('Error tracking or saving download:', error);
+            }
+            // Trigger PDF print/download
+            window.print();
+        }
+    </script>
+    <script src="/assets/js/feedback.js"></script>
+</body>
+
+</html>

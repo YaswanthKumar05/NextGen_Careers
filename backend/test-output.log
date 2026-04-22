@@ -1,0 +1,377 @@
+  console.warn
+    Starting the MongoMemoryServer Instance failed, enable debug log for more information. Error:
+     Md5CheckFailedError: MD5 check failed! Binary MD5 is "cf70f1be30d90a1ab9eaf7a792c5d2c2", Checkfile MD5 is "896333eea778fa3f7726df71d1b1e9b7"
+        at MongoBinaryDownload.makeMD5check (C:\Users\saisr\Documents\GitHub\NextGen_Careers\node_modules\mongodb-memory-server-core\src\util\MongoBinaryDownload.ts:183:13)
+        at MongoBinaryDownload.startDownload (C:\Users\saisr\Documents\GitHub\NextGen_Careers\node_modules\mongodb-memory-server-core\src\util\MongoBinaryDownload.ts:149:5)
+        at MongoBinaryDownload.getMongodPath (C:\Users\saisr\Documents\GitHub\NextGen_Careers\node_modules\mongodb-memory-server-core\src\util\MongoBinaryDownload.ts:114:28)
+        at MongoBinary.download (C:\Users\saisr\Documents\GitHub\NextGen_Careers\node_modules\mongodb-memory-server-core\src\util\MongoBinary.ts:47:49)
+        at MongoBinary.getPath (C:\Users\saisr\Documents\GitHub\NextGen_Careers\node_modules\mongodb-memory-server-core\src\util\MongoBinary.ts:132:22)
+        at MongoInstance.start (C:\Users\saisr\Documents\GitHub\NextGen_Careers\node_modules\mongodb-memory-server-core\src\util\MongoInstance.ts:366:22)
+        at MongoInstance.create (C:\Users\saisr\Documents\GitHub\NextGen_Careers\node_modules\mongodb-memory-server-core\src\util\MongoInstance.ts:294:5)
+        at MongoMemoryServer._startUpInstance (C:\Users\saisr\Documents\GitHub\NextGen_Careers\node_modules\mongodb-memory-server-core\src\MongoMemoryServer.ts:530:22)
+        at MongoMemoryServer.start (C:\Users\saisr\Documents\GitHub\NextGen_Careers\node_modules\mongodb-memory-server-core\src\MongoMemoryServer.ts:350:5)
+        at MongoMemoryServer.create (C:\Users\saisr\Documents\GitHub\NextGen_Careers\node_modules\mongodb-memory-server-core\src\MongoMemoryServer.ts:317:5)
+        at Object.<anonymous> (C:\Users\saisr\Documents\GitHub\NextGen_Careers\backend\tests\setup.js:7:19) {
+      binarymd5: 'cf70f1be30d90a1ab9eaf7a792c5d2c2',
+      checkfilemd5: '896333eea778fa3f7726df71d1b1e9b7'
+    }
+
+    [0m [90m  5 |[39m
+     [90m  6 |[39m beforeAll([36masync[39m () [33m=>[39m {
+    [31m[1m>[22m[39m[90m  7 |[39m     mongoServer [33m=[39m [36mawait[39m [33mMongoMemoryServer[39m[33m.[39mcreate()[33m;[39m
+     [90m    |[39m                   [31m[1m^[22m[39m
+     [90m  8 |[39m     [36mconst[39m mongoUri [33m=[39m mongoServer[33m.[39mgetUri()[33m;[39m
+     [90m  9 |[39m
+     [90m 10 |[39m     [36mif[39m (mongoose[33m.[39mconnection[33m.[39mreadyState [33m!==[39m [35m0[39m) {[0m
+
+      at ../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:359:17
+      at MongoMemoryServer.start (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:350:5)
+      at MongoMemoryServer.create (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:317:5)
+      at Object.<anonymous> (tests/setup.js:7:19)
+
+FAIL tests/models.test.js (53.155 s)
+  ΓùÅ Database Models Validation ΓÇ║ User Model ΓÇ║ should require a fullName, email, and password
+
+    MD5 check failed! Binary MD5 is "cf70f1be30d90a1ab9eaf7a792c5d2c2", Checkfile MD5 is "896333eea778fa3f7726df71d1b1e9b7"
+
+       5 |
+       6 |     if (mongoose.connection.readyState !== 0) {
+    >  7 |         await mongoose.disconnect();
+         |                   ^
+       8 |     }
+       9 |
+      10 |     await mongoose.connect(mongoUri, {});
+
+      at MongoBinaryDownload.makeMD5check (../node_modules/mongodb-memory-server-core/src/util/MongoBinaryDownload.ts:183:13)
+      at MongoBinaryDownload.startDownload (../node_modules/mongodb-memory-server-core/src/util/MongoBinaryDownload.ts:149:5)
+      at MongoBinaryDownload.getMongodPath (../node_modules/mongodb-memory-server-core/src/util/MongoBinaryDownload.ts:114:28)
+      at MongoBinary.download (../node_modules/mongodb-memory-server-core/src/util/MongoBinary.ts:47:49)
+      at MongoBinary.getPath (../node_modules/mongodb-memory-server-core/src/util/MongoBinary.ts:132:22)
+      at MongoInstance.start (../node_modules/mongodb-memory-server-core/src/util/MongoInstance.ts:366:22)
+      at MongoInstance.create (../node_modules/mongodb-memory-server-core/src/util/MongoInstance.ts:294:5)
+      at MongoMemoryServer._startUpInstance (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:530:22)
+      at MongoMemoryServer.start (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:350:5)
+      at MongoMemoryServer.create (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:317:5)
+      at Object.<anonymous> (tests/setup.js:7:19)
+
+  ΓùÅ Database Models Validation ΓÇ║ User Model ΓÇ║ should require a fullName, email, and password
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      23 |         for (const key in collections) {
+      24 |             const collection = collections[key];
+    > 25 |             await collection.deleteMany({});
+         | ^
+      26 |         }
+      27 |     }
+      28 | });
+
+      at Object.afterEach (tests/setup.js:25:1)
+
+  ΓùÅ Database Models Validation ΓÇ║ User Model ΓÇ║ should save a valid user successfully
+
+    MD5 check failed! Binary MD5 is "cf70f1be30d90a1ab9eaf7a792c5d2c2", Checkfile MD5 is "896333eea778fa3f7726df71d1b1e9b7"
+
+       5 |
+       6 |     if (mongoose.connection.readyState !== 0) {
+    >  7 |         await mongoose.disconnect();
+         |                   ^
+       8 |     }
+       9 |
+      10 |     await mongoose.connect(mongoUri, {});
+
+      at MongoBinaryDownload.makeMD5check (../node_modules/mongodb-memory-server-core/src/util/MongoBinaryDownload.ts:183:13)
+      at MongoBinaryDownload.startDownload (../node_modules/mongodb-memory-server-core/src/util/MongoBinaryDownload.ts:149:5)
+      at MongoBinaryDownload.getMongodPath (../node_modules/mongodb-memory-server-core/src/util/MongoBinaryDownload.ts:114:28)
+      at MongoBinary.download (../node_modules/mongodb-memory-server-core/src/util/MongoBinary.ts:47:49)
+      at MongoBinary.getPath (../node_modules/mongodb-memory-server-core/src/util/MongoBinary.ts:132:22)
+      at MongoInstance.start (../node_modules/mongodb-memory-server-core/src/util/MongoInstance.ts:366:22)
+      at MongoInstance.create (../node_modules/mongodb-memory-server-core/src/util/MongoInstance.ts:294:5)
+      at MongoMemoryServer._startUpInstance (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:530:22)
+      at MongoMemoryServer.start (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:350:5)
+      at MongoMemoryServer.create (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:317:5)
+      at Object.<anonymous> (tests/setup.js:7:19)
+
+  ΓùÅ Database Models Validation ΓÇ║ User Model ΓÇ║ should save a valid user successfully
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      23 |         for (const key in collections) {
+      24 |             const collection = collections[key];
+    > 25 |             await collection.deleteMany({});
+         | ^
+      26 |         }
+      27 |     }
+      28 | });
+
+      at Object.afterEach (tests/setup.js:25:1)
+
+  ΓùÅ Database Models Validation ΓÇ║ Admin Model ΓÇ║ should default role to admin
+
+    MD5 check failed! Binary MD5 is "cf70f1be30d90a1ab9eaf7a792c5d2c2", Checkfile MD5 is "896333eea778fa3f7726df71d1b1e9b7"
+
+       5 |
+       6 |     if (mongoose.connection.readyState !== 0) {
+    >  7 |         await mongoose.disconnect();
+         |                   ^
+       8 |     }
+       9 |
+      10 |     await mongoose.connect(mongoUri, {});
+
+      at MongoBinaryDownload.makeMD5check (../node_modules/mongodb-memory-server-core/src/util/MongoBinaryDownload.ts:183:13)
+      at MongoBinaryDownload.startDownload (../node_modules/mongodb-memory-server-core/src/util/MongoBinaryDownload.ts:149:5)
+      at MongoBinaryDownload.getMongodPath (../node_modules/mongodb-memory-server-core/src/util/MongoBinaryDownload.ts:114:28)
+      at MongoBinary.download (../node_modules/mongodb-memory-server-core/src/util/MongoBinary.ts:47:49)
+      at MongoBinary.getPath (../node_modules/mongodb-memory-server-core/src/util/MongoBinary.ts:132:22)
+      at MongoInstance.start (../node_modules/mongodb-memory-server-core/src/util/MongoInstance.ts:366:22)
+      at MongoInstance.create (../node_modules/mongodb-memory-server-core/src/util/MongoInstance.ts:294:5)
+      at MongoMemoryServer._startUpInstance (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:530:22)
+      at MongoMemoryServer.start (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:350:5)
+      at MongoMemoryServer.create (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:317:5)
+      at Object.<anonymous> (tests/setup.js:7:19)
+
+  ΓùÅ Database Models Validation ΓÇ║ Admin Model ΓÇ║ should default role to admin
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      23 |         for (const key in collections) {
+      24 |             const collection = collections[key];
+    > 25 |             await collection.deleteMany({});
+         | ^
+      26 |         }
+      27 |     }
+      28 | });
+
+      at Object.afterEach (tests/setup.js:25:1)
+
+  ΓùÅ Database Models Validation ΓÇ║ Resume Model ΓÇ║ should require a userId reference
+
+    MD5 check failed! Binary MD5 is "cf70f1be30d90a1ab9eaf7a792c5d2c2", Checkfile MD5 is "896333eea778fa3f7726df71d1b1e9b7"
+
+       5 |
+       6 |     if (mongoose.connection.readyState !== 0) {
+    >  7 |         await mongoose.disconnect();
+         |                   ^
+       8 |     }
+       9 |
+      10 |     await mongoose.connect(mongoUri, {});
+
+      at MongoBinaryDownload.makeMD5check (../node_modules/mongodb-memory-server-core/src/util/MongoBinaryDownload.ts:183:13)
+      at MongoBinaryDownload.startDownload (../node_modules/mongodb-memory-server-core/src/util/MongoBinaryDownload.ts:149:5)
+      at MongoBinaryDownload.getMongodPath (../node_modules/mongodb-memory-server-core/src/util/MongoBinaryDownload.ts:114:28)
+      at MongoBinary.download (../node_modules/mongodb-memory-server-core/src/util/MongoBinary.ts:47:49)
+      at MongoBinary.getPath (../node_modules/mongodb-memory-server-core/src/util/MongoBinary.ts:132:22)
+      at MongoInstance.start (../node_modules/mongodb-memory-server-core/src/util/MongoInstance.ts:366:22)
+      at MongoInstance.create (../node_modules/mongodb-memory-server-core/src/util/MongoInstance.ts:294:5)
+      at MongoMemoryServer._startUpInstance (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:530:22)
+      at MongoMemoryServer.start (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:350:5)
+      at MongoMemoryServer.create (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:317:5)
+      at Object.<anonymous> (tests/setup.js:7:19)
+
+  ΓùÅ Database Models Validation ΓÇ║ Resume Model ΓÇ║ should require a userId reference
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      23 |         for (const key in collections) {
+      24 |             const collection = collections[key];
+    > 25 |             await collection.deleteMany({});
+         | ^
+      26 |         }
+      27 |     }
+      28 | });
+
+      at Object.afterEach (tests/setup.js:25:1)
+
+  ΓùÅ Database Models Validation ΓÇ║ Resume Model ΓÇ║ should structure arrays correctly and default download count to 0
+
+    MD5 check failed! Binary MD5 is "cf70f1be30d90a1ab9eaf7a792c5d2c2", Checkfile MD5 is "896333eea778fa3f7726df71d1b1e9b7"
+
+       5 |
+       6 |     if (mongoose.connection.readyState !== 0) {
+    >  7 |         await mongoose.disconnect();
+         |                   ^
+       8 |     }
+       9 |
+      10 |     await mongoose.connect(mongoUri, {});
+
+      at MongoBinaryDownload.makeMD5check (../node_modules/mongodb-memory-server-core/src/util/MongoBinaryDownload.ts:183:13)
+      at MongoBinaryDownload.startDownload (../node_modules/mongodb-memory-server-core/src/util/MongoBinaryDownload.ts:149:5)
+      at MongoBinaryDownload.getMongodPath (../node_modules/mongodb-memory-server-core/src/util/MongoBinaryDownload.ts:114:28)
+      at MongoBinary.download (../node_modules/mongodb-memory-server-core/src/util/MongoBinary.ts:47:49)
+      at MongoBinary.getPath (../node_modules/mongodb-memory-server-core/src/util/MongoBinary.ts:132:22)
+      at MongoInstance.start (../node_modules/mongodb-memory-server-core/src/util/MongoInstance.ts:366:22)
+      at MongoInstance.create (../node_modules/mongodb-memory-server-core/src/util/MongoInstance.ts:294:5)
+      at MongoMemoryServer._startUpInstance (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:530:22)
+      at MongoMemoryServer.start (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:350:5)
+      at MongoMemoryServer.create (../node_modules/mongodb-memory-server-core/src/MongoMemoryServer.ts:317:5)
+      at Object.<anonymous> (tests/setup.js:7:19)
+
+  ΓùÅ Database Models Validation ΓÇ║ Resume Model ΓÇ║ should structure arrays correctly and default download count to 0
+
+    thrown: "Exceeded timeout of 10000 ms for a hook.
+    Add a timeout value to this test to increase the timeout, if this is a long-running test. See https://jestjs.io/docs/api#testname-fn-timeout."
+
+      23 |         for (const key in collections) {
+      24 |             const collection = collections[key];
+    > 25 |             await collection.deleteMany({});
+         | ^
+      26 |         }
+      27 |     }
+      28 | });
+
+      at Object.afterEach (tests/setup.js:25:1)
+
+
+  ΓùÅ Test suite failed to run
+
+    TypeError: Cannot read properties of undefined (reading 'stop')
+
+      20 | afterEach(async () => {
+      21 |     if (mongoose.connection.readyState !== 0) {
+    > 22 |         const collections = mongoose.connection.collections;
+         |                       ^
+      23 |         for (const key in collections) {
+      24 |             const collection = collections[key];
+      25 |             await collection.deleteMany({});
+
+      at Object.stop (tests/setup.js:22:23)
+
+  console.info
+    [HPM] Proxy created: /  -> http://localhost:5000
+
+      at Logger.info (../node_modules/http-proxy-middleware/dist/logger.js:47:27)
+
+  console.log
+    Connected to MongoDB
+
+      at log (server.js:75:25)
+
+  console.log
+    [2026-03-04T14:03:35.076Z] POST /api/auth/signup - Session User: undefined Session Admin: undefined
+
+      at log (server.js:51:13)
+
+  console.log
+    Signup Body: {
+      fullName: 'API Test User',
+      email: 'e2e_api_test@test.com',
+      password: 'password123',
+      academicYear: 3,
+      branch: 'CSE',
+      careerGoal: 'Software Engineer'
+    }
+
+      at log (server.js:82:13)
+
+  console.log
+    User created: e2e_api_test@test.com
+
+      at log (server.js:101:17)
+
+  console.log
+    [2026-03-04T14:03:35.202Z] POST /api/auth/signup - Session User: undefined Session Admin: undefined
+
+      at log (server.js:51:13)
+
+  console.log
+    Signup Body: {
+      fullName: 'Another User',
+      email: 'e2e_api_test@test.com',
+      password: 'password123',
+      academicYear: 2,
+      branch: 'ECE',
+      careerGoal: 'Hardware Engineer'
+    }
+
+      at log (server.js:82:13)
+
+  console.log
+    User created: e2e_api_test@test.com
+
+      at log (server.js:101:17)
+
+  console.log
+    [2026-03-04T14:03:35.221Z] POST /api/auth/login - Session User: undefined Session Admin: undefined
+
+      at log (server.js:51:13)
+
+  console.log
+    Login attempt: e2e_api_test@test.com
+
+      at log (server.js:119:13)
+
+  console.log
+    [2026-03-04T14:03:35.232Z] POST /api/auth/login - Session User: undefined Session Admin: undefined
+
+      at log (server.js:51:13)
+
+  console.log
+    Login attempt: e2e_api_test@test.com
+
+      at log (server.js:119:13)
+
+  console.log
+    [2026-03-04T14:03:35.243Z] POST /api/resume/saveV2 - Session User: undefined Session Admin: undefined
+
+      at log (server.js:51:13)
+
+  console.log
+    [2026-03-04T14:03:35.253Z] POST /api/resume/saveV2 - Session User: 69a83bb7c3dd83b890cc2216 Session Admin: undefined
+
+      at log (server.js:51:13)
+
+FAIL tests/api.test.js
+  Express API Endpoints Validation
+    ΓêÜ should successfully register a new user (153 ms)
+    ├ù should prevent duplicate email registration (17 ms)
+    ├ù should successfully log in the existing user (12 ms)
+    ΓêÜ should reject invalid credentials during login (10 ms)
+    ΓêÜ should reject /api/resume/saveV2 if user is NOT logged in (8 ms)
+    ΓêÜ should successfully execute /api/resume/saveV2 when session exists (21 ms)
+
+  ΓùÅ Express API Endpoints Validation ΓÇ║ should prevent duplicate email registration
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: 400
+    Received: 200
+
+      43 |             });
+      44 |
+    > 45 |         expect(res.statusCode).toEqual(400);
+         |                                ^
+      46 |         expect(res.text).toEqual('User with this email already exists');
+      47 |     });
+      48 |
+
+      at Object.toEqual (tests/api.test.js:45:32)
+
+  ΓùÅ Express API Endpoints Validation ΓÇ║ should successfully log in the existing user
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: 200
+    Received: 401
+
+      55 |             });
+      56 |
+    > 57 |         expect(res.statusCode).toEqual(200);
+         |                                ^
+      58 |         expect(res.body.message).toEqual('Login successful');
+      59 |
+      60 |         // Capture new session cookie
+
+      at Object.toEqual (tests/api.test.js:57:32)
+
+Test Suites: 2 failed, 2 total
+Tests:       7 failed, 4 passed, 11 total
+Snapshots:   0 total
+Time:        54.304 s, estimated 73 s
+Ran all test suites.
+Jest did not exit one second after the test run has completed.
+
+'This usually means that there are asynchronous operations that weren't stopped in your tests. Consider running Jest with `--detectOpenHandles` to troubleshoot this issue.

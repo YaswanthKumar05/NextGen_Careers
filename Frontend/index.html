@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen Careers - Grow Smarter, Shine Brighter</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Base Dark Theme Setup */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            /* Pure Black Background */
+            color: #e5e7eb;
+            /* Base text color */
+        }
+
+        /* Applying the specific image theme simulation using multiple gradients */
+        /* EXAT THEME FROM DASHBOARD */
+        .themed-background {
+            background-color: #0d1117;
+            background-image:
+                radial-gradient(at 90% 10%, rgba(30, 64, 175, 0.15) 0%, transparent 60%),
+                radial-gradient(at 10% 100%, rgba(59, 7, 100, 0.25) 0%, transparent 50%);
+            background-repeat: no-repeat;
+            background-size: cover;
+            min-height: 100vh;
+        }
+
+        /* Custom styles for Header and Hero */
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #d1d5db;
+            transition: transform 0.3s ease;
+        }
+
+        .brand-logo:hover {
+            transform: translateY(-2px);
+        }
+
+        .brand-icon-cap {
+            font-size: 1.2rem;
+            color: #818cf8;
+            margin-right: 0.25rem;
+            line-height: 1;
+            transform: translateY(-5px) rotate(-10deg);
+        }
+
+        .brand-text-nextgen {
+            color: #818cf8;
+        }
+
+        /* Indigo-300 */
+        .brand-text-careers {
+            color: #9ca3af;
+            margin-left: 0.2rem;
+        }
+
+        /* Gray-400 */
+
+        .hero-logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1;
+            background-image: linear-gradient(to right, #6366f1, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-top: 0.5rem;
+            color: #9ca3af;
+        }
+
+        .hero-icon-cap-lg {
+            font-size: 6rem;
+            line-height: 1;
+            color: #818cf8;
+            margin-bottom: 1rem;
+            animation: bounce-rotate 3s infinite ease-in-out;
+        }
+
+        @keyframes bounce-rotate {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(5deg);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 2rem;
+            }
+
+            .hero-icon-cap-lg {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="themed-background">
+
+    <header class="shadow-md border-b border-gray-800 bg-gray-900/90 backdrop-blur-sm sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <a href="#" class="brand-logo">
+                    <span class="brand-icon-cap">🎓</span>
+                    <span class="brand-text-nextgen">NextGen</span>
+                    <span class="brand-text-careers">Careers</span>
+                </a>
+            </div>
+            <nav class="flex items-center space-x-4 text-sm font-medium">
+
+
+                <a href="./signup.html"
+                    class="px-3 py-1.5 rounded-md text-gray-400 hover:text-indigo-400 transition duration-150 hidden sm:block">Sign
+                    Up</a>
+
+                <a href="./login.html"
+                    class="px-3 py-1.5 rounded-md text-gray-200 hover:bg-gray-800 transition duration-150">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="py-20 sm:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+
+            <div class="hero-logo-container">
+                <span class="hero-icon-cap-lg">🎓</span>
+                <p class="hero-title">NEXTGEN</p>
+                <p class="hero-subtitle">CAREERS</p>
+            </div>
+
+            <p class="mt-4 text-xl sm:text-2xl text-gray-400 font-semibold mb-10">
+                Grow Smarter, Shine Brighter
+                <span class="ml-2 text-indigo-400">✨</span>
+            </p>
+
+            <div class="mt-10">
+                <a href="./signup.html"
+                    class="inline-block px-10 py-4 border border-transparent text-base font-bold rounded-lg shadow-xl text-white bg-indigo-600 hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-150 transform hover:scale-[1.02] focus:ring-offset-gray-900">
+                    Get Started
+                </a>
+                <p class="mt-3 text-sm text-gray-500">Sign-up today and unlock your personalized career path.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="mt-20 py-8 border-t border-gray-800 bg-gray-900/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-sm text-gray-500">&copy; 2025 NextGen Careers. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
